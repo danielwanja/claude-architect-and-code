@@ -19,6 +19,7 @@ Both books were written with Claude, in conversation with the author, over a few
 - **Writing code from a book finds the book's bugs.** Building the app from the manuscript's snippets was the most effective review step.
 - **A fresh reviewer beats self-review.** The fact-checkers found errors the writers had read past.
 - **The author's read catches what the pipeline can't.** In v1.2, Chapter 5 had readers hand-write an HTTP client with its own retry loop and cache. The fact-checkers had checked that the code was correct. It took the author to point out it was the wrong advice, because good libraries already do this. Version 1.3 has Claude research the libraries first, and records the choice in CLAUDE.md.
+- **A book can drift toward its example.** By v1.3, *Coding with Claude* spent more pages walking through the app's generated code than teaching how to work with Claude Code. The author asked for a review in a fresh session, with no memory of the drafts, against one question: does each chapter teach the process? Its plan became version 2.0: twelve chapters, little app code, a checklist that works on any repo, and the companion repository re-cut, tag by tag, to the new order.
 
 ## What a human did
 

@@ -6,9 +6,9 @@ Two free books by [Daniel Wanja](https://n-so.com/) on building software with Cl
 | --- | --- | --- |
 | **Book** | *Architecting with Claude: The Principles* | *Coding with Claude: A Developer's Playbook* |
 | **For** | Architects, tech leads, product managers, consultants | Developers using Claude Code |
-| **What it gives you** | Twelve principles for designing AI systems that work | Repeatable playbooks: legacy migration, APIs, tests, whole-slice features, whole-app runs |
-| **Version** | 1.2 (November 2026), 74 pages | 1.3 (November 2026), 132 pages |
-| **Download** | [PDF](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-v1.2.pdf) · [EPUB](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-v1.2.epub) | [PDF](coding-with-claude/downloads/Coding-with-Claude-A-Developers-Playbook-v1.3.pdf) · [EPUB](coding-with-claude/downloads/Coding-with-Claude-A-Developers-Playbook-v1.3.epub) |
+| **What it gives you** | Twelve principles for designing AI systems that work | How to steer Claude Code, plus playbooks: feature slices, APIs, legacy migration, whole-app runs, team rollout |
+| **Version** | 1.2 (November 2026), 74 pages | 2.0 (November 2026), 105 pages |
+| **Download** | [PDF](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-v1.2.pdf) · [EPUB](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-v1.2.epub) | [PDF](coding-with-claude/downloads/Coding-with-Claude-A-Developers-Playbook-v2.0.pdf) · [EPUB](coding-with-claude/downloads/Coding-with-Claude-A-Developers-Playbook-v2.0.epub) |
 | **Also** | [Cheat sheet](architecting-with-claude/downloads/Architecting-with-Claude-Cheat-Sheet-v1.1.pdf) · [Slides](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-Slides-v1.1.pdf) · [Best practices](architecting-with-claude/downloads/Architecting-with-Claude-Best-Practices-v1.0.pdf) | Code: [acme-expenses](https://github.com/danielwanja/acme-expenses), one tagged commit per chapter |
 | **Blog post** | [Architecting with Claude: The Principles](https://n-so.com/blog/architecting-with-claude-the-principles/) | [Coding with Claude: A Developer's Playbook](https://n-so.com/blog/coding-with-claude-a-developers-playbook/) |
 | **References** | [REFERENCES.md](architecting-with-claude/REFERENCES.md) (as of Oct 31, 2026) | [REFERENCES.md](coding-with-claude/REFERENCES.md) (as of Nov 3, 2026) |

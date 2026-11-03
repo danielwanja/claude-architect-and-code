@@ -2,130 +2,154 @@
 
 ## A
 
-**Acceptance criteria** — The specific, testable conditions a change must meet to count as done. In a slice spec, each one should map to a test.
+**Acceptance criteria** — The testable conditions a change must meet to count as done; in a slice spec, each maps to a test.
 
-**Agent loop** — The cycle Claude Code repeats on every task: gather context, take an action with a tool, and check the result.
+**Advisory versus enforced instruction** — Claude may decide an advisory one, such as a `CLAUDE.md` line, doesn't apply; Claude Code applies an enforced one, such as a deny rule, every time.
 
-**Auto mode** — A permission mode in which a classifier model approves Claude's actions in the background instead of asking you. It reduces prompts but doesn't guarantee safety, so pair it with the sandbox.
+**Agent loop** — The cycle Claude Code repeats on every task: gather context, act with a tool, check the result.
+
+**Agentic harness** — The layer around the model that provides tools and manages what it sees: Claude Code itself.
+
+**Auto memory** — Notes Claude Code saves for itself on your machine and loads at session start.
+
+**Auto mode** — A permission mode in which a classifier reviews risky actions instead of asking you.
 
 ## B
 
-**Batch (`/batch`)** — A bundled command for one big mechanical change across a codebase. It splits the work into independent units, shows you the plan, then runs each unit in its own worktree and publishes each change separately.
+**`--bare`** — A `claude -p` flag that skips hooks, Skills, MCP servers and `CLAUDE.md`, and needs an API key or provider credentials.
 
-**Brief (whole-pie brief)** — A file written before a long run that says what Claude can't infer: the end state, how it's validated, what's out of scope, the guardrails, a cap and who signs off. Appendix E has a template.
+**`/batch`** — Splits one large, mechanical change into units, each in its own worktree.
+
+**Brief** — The file that sets up a long run: end state, validation, scope, guardrails, cap and sign-off (Chapter 10; template in Appendix D).
 
 ## C
 
-**Cache invalidation** — Marking cached data as out of date so it's fetched again. In TanStack Query, a mutation's `onSuccess` calls `invalidateQueries` with a query key. Every matching query is marked stale, and the ones on screen refetch at once.
+**Characterization test** — A test that records what existing code does today, right or wrong.
 
-**Characterization test** — A test that records what existing code does today, right or wrong. You write these before changing legacy code so you notice any behavior that shifts.
+**Checkpoint** — A snapshot taken at each prompt, restored with `/rewind`; it doesn't undo shell-only or remote changes.
 
-**Checkpoint** — A snapshot of your files and conversation that Claude Code takes at each prompt. You can rewind to one with `/rewind`, but checkpoints don't cover shell commands or remote changes, and they don't replace git.
+**`CLAUDE.md`** — Project instructions loaded into every session: commands, decisions, gotchas and house libraries.
 
-**CLAUDE.md** — A Markdown file of project instructions that Claude Code loads at the start of every session. It is advice, not enforcement.
+**`CLAUDE.local.md`** — Your personal, git-ignored companion to `CLAUDE.md`.
 
-**Compaction** — Summarizing a long conversation to free space in the context window. Claude Code does it automatically when context fills, or on demand with `/compact`. Early details can be lost, so keep lasting rules in CLAUDE.md.
+**`/code-review`** — A bundled command that hunts for bugs in a fresh subagent. It doesn't take a spec.
 
-**Context window** — Everything the model can see at once: your messages, files it read, tool output and instructions. It is very large on current models, and Claude Code compacts it automatically, so running out is rare. A focused context still gives better answers and costs less, so `/clear` between tasks.
+**Compaction** — Summarizing a long conversation to free context, automatically or with `/compact`.
 
-**Contract test** — A test that checks code against an agreed interface, such as `openapi.yaml` or a provider's spec. It fails loudly when either side changes without the other.
+**Context window** — Everything Claude can see in a session: messages, files read, command output and instructions.
 
-**Cycle time** — How long a change takes from its first commit to running in production. It is one of the three team measures in this book, with review rework and escaped defects.
+**Contract test (drift test)** — A test that fails when code and its agreed interface, such as an OpenAPI file, disagree.
+
+**Cycle time, review rework, escaped defects** — The three team measures (Chapter 12).
+
+## D
+
+**`dontAsk`** — A permission mode that denies anything not pre-approved instead of prompting.
 
 ## E
 
-**Emulator** — A local stand-in for a cloud service. The Firebase Local Emulator Suite runs Auth, Firestore, Functions and Hosting on your machine, so tests never touch real data.
+**Effort level** — The main control for how hard Claude thinks, set with `/effort`.
 
-**End-to-end test** — A test that drives the real app through a browser the way a user would, across every layer. Acme writes these with Playwright.
+**End-to-end test** — A test that drives the running app through a browser, across every layer.
 
-**Escaped defect** — A bug found after a change was merged. Counting them, and tracing each to its pull request, tells you whether faster delivery is real.
+**Explore subagent** — The built-in, read-only search subagent; it uses the main model.
+
+## F
+
+**Fan-out** — A shell loop that runs `claude -p` once per item, such as per file.
+
+**Fresh-context review** — Review by a session that didn't write the code (the writer/reviewer split).
 
 ## G
 
-**Goal condition (`/goal`)** — A completion condition set with `/goal`. After each turn, a separate small model checks it against the conversation, and Claude keeps working until it's met. The evaluator reads only what Claude has shown, so write the condition as evidence.
+**Goal (`/goal`)** — A completion condition a separate small model checks against the conversation after each turn.
 
 ## H
 
-**Headless mode** — Running Claude Code without the interactive interface, with `claude -p`. It suits scripts and CI, usually with `--bare`, narrow tool permissions and JSON output.
+**Headless mode** — Running Claude Code without the interactive interface, with `claude -p`.
 
-**Hook** — A shell command that Claude Code runs automatically at a fixed point, such as before a tool call or when Claude stops. Unlike CLAUDE.md, a hook is deterministic and can block an action.
+**Hook** — A handler Claude Code runs at a lifecycle event: usually a shell command; also HTTP, an MCP tool, a prompt or an agent.
 
-**House libraries** — The libraries a team agrees to use for plumbing, named in CLAUDE.md so Claude uses them instead of writing its own. Acme's are ky for HTTP, TanStack Query for server state in React, and the shared Zod schemas.
+**House libraries** — Libraries `CLAUDE.md` names for jobs such as retries, so Claude doesn't hand-write them.
 
 ## I
 
-**ID token** — A short-lived signed token that Firebase Authentication issues to a signed-in user. Acme's API verifies it with `verifyIdToken` on every request from the web app; partners use an API key instead.
+**Idempotency** — Repeating a request has the same effect as making it once.
 
-**Idempotency** — The property that repeating a request has the same effect as making it once. It lets clients retry writes safely, for example when marking expenses as exported.
+**Impact file** — A committed list of every place that assumes a rule, made before the rule changes.
+
+## J
+
+**Judge** — Whatever grades the work without having built it.
+
+## L
+
+**Locked test** — A test file a deny rule or hook stops Claude from editing during a task.
 
 ## M
 
-**MCP** — The Model Context Protocol, a standard way to connect Claude Code to outside tools and data. Acme's servers are listed in `.mcp.json`.
+**Managed settings** — Organization-wide settings that no project or user file can override.
 
-**Minor units** — The smallest unit of a currency, such as cents for US dollars. Acme stores every amount as an integer in minor units plus a currency code, never as a float.
+**MCP** — The Model Context Protocol, which connects Claude Code to outside tools and data.
+
+**Mutation check** — Breaking code on purpose to see whether a test fails.
 
 ## O
 
-**OpenAPI** — A standard format for describing an HTTP API: its paths, inputs, outputs and errors. Acme generates its `openapi.yaml` from Zod schemas and commits it for partners.
+**OpenAPI** — A standard format for describing an HTTP API; Chapter 8's contract.
 
-**Oracle** — Something outside Claude that can say whether the work is right: the old app in a migration, or the designs for a new app. A long run is only safe when it has one.
+**Oracle** — Something outside Claude that says whether the work is right, such as the old app.
 
 ## P
 
-**Permission mode** — The setting that decides how much Claude does without asking: Manual, auto, acceptEdits, plan, dontAsk or bypassPermissions. Check the docs for the current defaults.
+**Parity suite** — Cases run against the old and new app that must agree.
 
-**Permission rule** — An allow, ask or deny entry in a settings file, such as `Bash(npm run lint)` or `Read(./.env)`. Deny wins over ask, and ask wins over allow.
+**Path-scoped rule** — A `.claude/rules/` file with a `paths:` filter; it loads only for matching files.
 
-**Plan mode** — A permission mode in which Claude reads and plans but doesn't edit source files. You review and approve the plan before any code changes.
+**Permission mode** — How much Claude does without asking. Chapter 1 has the table.
 
-**Playwright** — A browser automation tool used for end-to-end tests.
+**Permission rule** — An allow, ask or deny entry in a settings file; deny wins, then ask, then allow.
 
-**Plugin** — A bundle of Skills, subagents, hooks and MCP servers that installs as one unit. Teams use plugins to share the same setup across several repos.
+**Plan mode** — A permission mode in which Claude reads and plans but doesn't edit source files.
 
-**Prompt injection** — Text that Claude reads as data but that tries to act as instructions. It can hide in code, issues, web pages, dependencies, database fields or MCP results.
+**Plugin** — Skills, subagents, hooks and MCP servers bundled to install as one unit.
 
-## Q
+**Progress file** — A short file a session writes so the next one can pick up the work.
 
-**Query key** — The array that identifies one piece of server data in TanStack Query, such as `["fx", "rate", "EUR", "2026-10-30"]`. It holds every input the query depends on, and nothing else. Acme builds its keys with factories in `apps/web/src/queries`.
+**Prompt injection** — Text Claude reads as data that tries to act as instructions.
 
 ## R
 
-**Read-through cache** — A cache your code checks first and fills on a miss: read the cache, call the source if the entry is missing, then store the result. Acme keeps exchange rates in one, in Firestore: past days for good, today's for an hour.
+**`REVIEW.md`** — Review-only rules at the repo root, read by the managed Code Review service from the base branch.
 
-**Regression test** — A test that guards behavior that already works, so a later change can't break it unnoticed.
-
-**Review rework** — How often reviewers send a pull request back for changes. A rising rate usually means slices are too big or context is missing.
+**Reviewer subagent** — A subagent with read-only tools that checks a diff against a spec or checklist.
 
 ## S
 
-**Sandbox** — An operating-system boundary around the shell commands Claude runs. It limits which files they can write and which hosts they can reach. It is off by default.
+**Sandbox** — An operating-system boundary on Claude's shell commands; deny rules are only guardrails.
 
-**Security Rules** — Firebase's rules language, kept in `firestore.rules`, that decides which client reads and writes Firestore allows. Acme tests its rules against the emulator.
+**Skill** — A `SKILL.md` procedure Claude loads when relevant, or you run as a slash command.
 
-**Server state** — Data that lives on a server, of which the UI holds only a copy, such as the list of pending approvals. It can change without the UI knowing, so it needs caching, refetching and invalidation. Acme's web app manages it with TanStack Query.
+**Slice** — One user outcome built through every layer, small enough to review in under an hour.
 
-**Skill** — A folder with a `SKILL.md` file of instructions for a repeatable procedure. Claude loads it when relevant, or you run it as a slash command, such as `/add-endpoint`.
+**Slice spec** — A one-page definition of a slice. Appendix D has a template.
 
-**Slice (vertical slice)** — One user-visible outcome built through every layer at once: data, rules, API, UI and tests. A good slice is small enough to review in under an hour.
+**`Stop` hook** — A hook that runs when Claude tries to finish; exit code 2 sends it back to work.
 
-**Subagent** — A helper with its own fresh context window, its own tools and its own instructions. It does a side task, such as a review, and returns only a summary.
+**Subagent** — A helper with its own context, tools and instructions that returns only a summary.
 
 ## T
 
-**Test-driven development** — Writing a failing test first, then the code that makes it pass. With Claude, you review and lock the tests before asking for the implementation.
+**Token** — The unit a model reads and writes; context and cost are measured in it.
 
-**Token** — The unit a model reads and writes, roughly a short word or part of a word. Context limits and costs are both measured in tokens.
+**Trust dialog** — The prompt shown on first opening a folder; project allow rules wait for it.
 
-## V
+## U
 
-**Vitest** — A fast test runner for TypeScript and JavaScript. Acme uses it for unit tests and, with supertest, for API tests.
+**`ultrathink`** — A word in one prompt that asks for deeper reasoning on that turn only.
 
 ## W
 
-**Worktree** — An extra git checkout of the same repo on its own branch. Worktrees let several Claude Code sessions work in parallel without editing the same files.
+**Whole pie** — A whole app or migration built in one long run.
 
-**Writer/reviewer pattern** — Using one session to write code and a second, fresh session to review it. The reviewer isn't biased toward code it just wrote.
-
-## Z
-
-**Zod** — A TypeScript library for runtime schemas. Acme defines its data shapes once in Zod and uses them for validation, types and the generated OpenAPI file.
+**Worktree** — An extra git checkout on its own branch, so parallel sessions can't collide.
