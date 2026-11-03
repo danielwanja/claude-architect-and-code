@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecting with Claude: The Principles on One Page</title>
+
+</head>
+<body>
+
+
+
+
+<style>
+body{margin:0;background:#FAF8F4}
+a{color:#A84A26}a:hover{color:#7E3518}
+.cs ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.cs li{position:relative;padding-left:13px;font-size:12px;line-height:1.36;text-wrap:pretty}
+.cs li::before{content:"";position:absolute;left:1px;top:6px;width:5px;height:5px;border-radius:1px;background:#D97757}
+.cs table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.3}
+.cs th{background:#F3E5DC;text-align:left;font-weight:600;padding:3px 7px;border-bottom:1px solid #D9CFC4}
+.cs td{padding:3px 7px;border-bottom:1px solid #E4DCD2;vertical-align:top}
+.cs td:first-child{font-weight:600;width:45%}
+.cs b{font-weight:600}
+</style>
+
+<div class="cs" style="width: 1056px; height: 1632px; box-sizing: border-box; padding: 44px 48px 32px; background: #FAF8F4; color: #1B2230; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+
+<header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 12px; border-bottom: 3px solid #D97757">
+<div style="display: flex; flex-direction: column; gap: 5px">
+<div style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #A84A26">ARCHITECTING WITH CLAUDE · CHEAT SHEET</div>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em">The Principles on One Page</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A5263; max-width: 660px">Twelve principles and the decisions behind them, for anyone who designs, ships or runs systems built on Claude.</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0">
+<div style="font-size: 13px; font-weight: 600; padding: 4px 12px; border: 1.5px solid #1B2230; border-radius: 999px">v1.1 · October 2026</div>
+<div style="font-size: 15px; font-weight: 700; background: #1B2230; color: #FAF8F4; padding: 6px 14px; border-radius: 6px">Daniel Wanja</div>
+</div>
+</header>
+
+<section style="display: flex; flex-direction: column; gap: 7px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #A84A26">THE TWELVE PRINCIPLES</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px">
+<div style="background: #D97757; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800">1</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Start from the outcome, not the model</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">2</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Verify it or contain it</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">3</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Use the simplest shape that works</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">4</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Fit the model with evidence; spend context deliberately</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">5</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Grant the least capability; authorize every hop</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">6</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Send each question where its answer lives</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">7</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Define “good” before you build</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">8</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Change one thing and measure it</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">9</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Attack the dominant cost; trace every hop</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">10</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Enforce, don’t request</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">11</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Say it out loud, and write it down</span></div>
+<div style="background: #FFFFFF; border: 1px solid #DDD5CB; border-radius: 8px; padding: 8px 11px; display: flex; gap: 8px; align-items: baseline"><span style="font-size: 14px; font-weight: 800; color: #A84A26">12</span><span style="font-size: 13px; font-weight: 600; line-height: 1.28">Configure the team, not just the tool</span></div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; flex: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; gap: 13px">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">FRAME</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Start from the outcome</h2><span style="font-size: 12px; color: #4A5263">Ch 1</span></div>
+<ul><li><b>Problem statement:</b> “For [actor], when [unit] arrives, produce [artifact] so [metric] moves [baseline] → [target].”</li><li><b>Split the work:</b> code does rules and arithmetic; Claude does messy judgment.</li><li><b>One value pillar leads</b> (efficiency, transformation, productivity, cost, performance); the rest are guardrails.</li><li><b>Discovery:</b> map who can veto; read 50 real documents before you design.</li><li><b>Verdicts:</b> Go · Go with conditions · Not yet · Not with LLMs · No.</li><li><b>Price the outcome:</b> model cost × attempts + review time + escaped errors.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">SHAPE</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Use the simplest shape that works</h2><span style="font-size: 12px; color: #4A5263">Ch 2</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 600"><span style="color: #4A5263; font-weight: 500">Climb on evidence:</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Single call</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Augmented model</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Workflow</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Orchestrator-workers</span><span style="color: #4A5263">→</span><span style="background: #1B2230; color: #FAF8F4; padding: 2px 8px; border-radius: 999px">Agent</span></div>
+<table><thead><tr><th>Workflow pattern</th><th>Use it when</th></tr></thead><tbody><tr><td>Prompt chaining</td><td>Steps are known and fixed</td></tr><tr><td>Routing</td><td>Inputs fall into distinct categories</td></tr><tr><td>Parallelization</td><td>Parts are independent, or votes help</td></tr><tr><td>Orchestrator-workers</td><td>Subtasks can’t be known in advance</td></tr><tr><td>Evaluator-optimizer</td><td>Criteria are clear; feedback helps</td></tr></tbody></table>
+<ul><li><b>Workflow:</b> your code picks the next step. <b>Agent:</b> the model does, so add stop limits and checkpoints.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">CONFIGURE</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Pick the model, spend context</h2><span style="font-size: 12px; color: #4A5263">Ch 3</span></div>
+<ul><li><b>Tiers:</b> Haiku for speed and volume · Sonnet for balance · Opus and above for the hardest work.</li><li><b>Choose by the hardest common case.</b> Unsure? Start on Opus; step down while evals pass.</li><li><b>Compare cost per completed task.</b> Tune effort before you switch models.</li><li><b>Fewest high-signal tokens wins.</b> Long documents first, question last.</li><li><b>Cache order:</b> tools → system → messages; stable first, no timestamps up top.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">CONNECT</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Give agents less, connect carefully</h2><span style="font-size: 12px; color: #4A5263">Ch 4</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 600"><span style="color: #4A5263; font-weight: 500">Control order:</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Remove</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Narrow</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Gate</span><span style="color: #4A5263">→</span><span style="background: #1B2230; color: #FAF8F4; padding: 2px 8px; border-radius: 999px">Detect</span></div>
+<table><thead><tr><th>Situation</th><th>Connect with</th></tr></thead><tbody><tr><td>Another team’s agent</td><td>Agent-to-agent (A2A)</td></tr><tr><td>Reused by several apps</td><td>An MCP server</td></tr><tr><td>Scripts in a sandbox</td><td>CLI or code execution</td></tr><tr><td>One tool, one app</td><td>A direct tool definition</td></tr></tbody></table>
+<ul><li><b>Prompt = hint; runtime = boundary.</b> Never pass a user’s token through.</li><li><b>Never mix</b> private data, untrusted content and an outbound channel.</li><li><b>Load on demand</b> (tool search, Skills); always load must-apply policy.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">GROUND</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Send each question where its answer lives</h2><span style="font-size: 12px; color: #4A5263">Ch 5</span></div>
+<table><thead><tr><th>The question needs</th><th>Send it to</th></tr></thead><tbody><tr><td>Facts in prose</td><td>Hybrid search + reranking</td></tr><tr><td>Totals, counts, joins</td><td>A query tool (SQL), not search</td></tr><tr><td>Current state</td><td>A live call to the owning system</td></tr><tr><td>A small corpus (≈500 pages)</td><td>The whole corpus, cached</td></tr></tbody></table>
+<ul><li><b>IDs and codes</b> → keyword · <b>paraphrases</b> → semantic · <b>both</b> → hybrid.</li><li><b>Contextual Retrieval:</b> 35% fewer failed retrievals; 49% with keyword search; 67% with reranking.</li><li><b>Filter by permission before ranking.</b> Every answer cites its source.</li></ul>
+</section>
+</div>
+<div style="display: flex; flex-direction: column; gap: 13px">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">PROVE</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Define “good” before you build</h2><span style="font-size: 12px; color: #4A5263">Ch 6</span></div>
+<ul><li><b>Every criterion</b> = metric + threshold + test set + grader.</li><li><b>Measure:</b> accuracy · latency · cost · safety · security. Gate severe errors separately.</li><li><b>Test set:</b> golden + edge + adversarial + production cases; keep a held-out set.</li></ul>
+<table><thead><tr><th>If the output is</th><th>Grade it with</th></tr></thead><tbody><tr><td>Checkable</td><td>Code</td></tr><tr><td>Nuanced (tone, completeness)</td><td>A model judge, calibrated to humans</td></tr><tr><td>Unlabeled or contested</td><td>Human reviewers</td></tr></tbody></table>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 600"><span style="color: #4A5263; font-weight: 500">Roll out:</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Offline eval</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Shadow</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Canary</span><span style="color: #4A5263">→</span><span style="background: #1B2230; color: #FAF8F4; padding: 2px 8px; border-radius: 999px">A/B test</span></div>
+<ul><li><b>One change at a time.</b> At 80% pass: 50 cases ≈ ±11 pts; 400 ≈ ±4.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">OPERATE</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Make cost and speed visible</h2><span style="font-size: 12px; color: #4A5263">Ch 7</span></div>
+<table><thead><tr><th>Dominant cost</th><th>Lever</th></tr></thead><tbody><tr><td>Long prefix on every call</td><td>Prompt caching</td></tr><tr><td>Nobody is waiting</td><td>Batch: half price, within 24 h</td></tr><tr><td>Many easy requests</td><td>Route to a smaller model</td></tr><tr><td>Long outputs</td><td>Cap length; ask for structure</td></tr><tr><td>Users feel the wait</td><td>Stream (perceived speed only)</td></tr></tbody></table>
+<ul><li><b>Attack the largest term first.</b> Split the latency budget by stage; track p50 and p95.</li><li><b>One trace per request.</b> Log structure always, content rarely, secrets never.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">GOVERN</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Enforce, don’t request</h2><span style="font-size: 12px; color: #4A5263">Ch 8</span></div>
+<ul><li><b>Ignore test:</b> if the model ignored this rule, what would still stop the harm?</li><li><b>Prompts steer; code enforces.</b> Structured outputs fix shape, not truth.</li></ul>
+<table><thead><tr><th>Stakes</th><th>Human role</th></tr></thead><tbody><tr><td>Low</td><td>Automate; sample for quality</td></tr><tr><td>Medium</td><td>Review when the system is unsure</td></tr><tr><td>High or irreversible</td><td>A person approves first</td></tr></tbody></table>
+<ul><li><b>Approval gate:</b> exact action shown, bound to its payload, silence = no, logged.</li><li><b>Compliance:</b> map each rule to a control and an owner.</li><li><b>Fairness:</b> report per group; a 95% average can hide 75%.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">ALIGN</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Say it out loud, write it down</h2><span style="font-size: 12px; color: #4A5263">Ch 9</span></div>
+<table><thead><tr><th>They ask for</th><th>Agree on</th></tr></thead><tbody><tr><td>“100% accurate”</td><td>Test-set threshold + human review</td></tr><tr><td>“Instant”</td><td>p50/p95 at the client + first token</td></tr><tr><td>“Always on”</td><td>Internal SLO; looser SLA + fallbacks</td></tr></tbody></table>
+<ul><li><b>Options:</b> 2–4, one without a model. Decision records are superseded, never edited.</li><li><b>Hand over:</b> architecture, decisions, prompts, evals, runbooks, known limits.</li><li><b>Models retire</b> with ≥60 days’ notice: test new ones as they ship.</li></ul>
+</section>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: baseline; gap: 9px; padding-bottom: 3px; border-bottom: 2px solid #D97757"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A84A26">ENABLE</span><h2 style="margin: 0; font-size: 16px; font-weight: 700; flex: 1">Configure the team, not just the tool</h2><span style="font-size: 12px; color: #4A5263">Ch 10</span></div>
+<ul><li><b>CLAUDE.md informs</b> (under 200 lines); settings, permissions and hooks <b>enforce</b>.</li><li><b>Permissions:</b> deny → ask → allow; a deny anywhere wins. Hooks only tighten.</li><li><b>Precedence:</b> org-managed › CLI › local project › shared project › user.</li><li><b>Approve MCP servers centrally,</b> by address, not name. Sandbox the shell.</li></ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; font-weight: 600"><span style="color: #4A5263; font-weight: 500">Debug:</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Replay trace</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Isolate layer</span><span style="color: #4A5263">→</span><span style="background: #F3E5DC; padding: 2px 8px; border-radius: 999px">Fix</span><span style="color: #4A5263">→</span><span style="background: #1B2230; color: #FAF8F4; padding: 2px 8px; border-radius: 999px">Add regression test</span></div>
+</section>
+</div>
+</div>
+
+<footer style="display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 9px; border-top: 1px solid #D9CFC4; font-size: 12px; color: #4A5263; line-height: 1.4">
+<span>From <b style="color: #1B2230">Architecting with Claude: The Principles</b>. Official docs: platform.claude.com/docs · code.claude.com/docs · anthropic.com/engineering</span>
+<span style="flex-shrink: 0">Independent; not affiliated with Anthropic.</span>
+</footer>
+
+</div>
+
+
+</body>
+</html>
+

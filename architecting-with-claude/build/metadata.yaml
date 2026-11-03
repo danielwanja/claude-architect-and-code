@@ -1,0 +1,16 @@
+---
+title: "Architecting with Claude: The Principles"
+subtitle: "A Short Guide to Designing AI Systems That Work"
+author: "Daniel Wanja"
+date: "2026-10-31"
+lang: en-US
+rights: "© 2026 Daniel Wanja. Independent and unofficial; not affiliated with or endorsed by Anthropic. Text licensed under CC BY 4.0."
+publisher: "Nouvelles Solutions, Inc."
+description: "A short, principle-first guide to designing, shipping and running AI systems built on Claude."
+subject: "Claude; Anthropic; AI architecture; AI systems design"
+documentclass: book
+classoption: [oneside, openany]
+papersize: letter
+geometry: "margin=1in"
+fontsize: 11pt
+---
