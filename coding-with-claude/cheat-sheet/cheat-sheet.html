@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coding with Claude: The Playbook on Two Pages</title>
+<style>
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#FAF8F4;color:#1B2230;font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+.page{width:816px;height:1056px;padding:34px 38px 24px;background:#FAF8F4;display:flex;flex-direction:column;gap:11px;overflow:hidden;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+code{font-family:'DejaVu Sans Mono',Menlo,monospace;font-size:.86em;background:#EFE6DD;padding:0 3px;border-radius:3px;white-space:nowrap}
+b{font-weight:600}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-bottom:9px;border-bottom:3px solid #D97757}
+.kick{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#A84A26}
+h1{margin:3px 0 4px;font-size:33px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.lede{margin:0;font-size:11.5px;line-height:1.4;color:#4A5263;max-width:520px}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.pill{font-size:10.5px;font-weight:600;padding:3px 10px;border:1.5px solid #1B2230;border-radius:999px}
+.name{font-size:12px;font-weight:700;background:#1B2230;color:#FAF8F4;padding:5px 11px;border-radius:5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:11px;font-weight:600}
+.flow .l{color:#4A5263;font-weight:500;margin-right:2px}
+.flow .s{background:#F3E5DC;padding:2px 8px;border-radius:999px}
+.flow .s.dark{background:#1B2230;color:#FAF8F4}
+.flow .a{color:#4A5263}
+.band{background:#fff;border:1px solid #DDD5CB;border-radius:8px;padding:8px 11px;display:flex;flex-direction:column;gap:6px}
+.done{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.done div{font-size:10.5px;line-height:1.3;background:#FAF8F4;border-radius:6px;padding:5px 7px}
+.done div b{display:block;color:#A84A26;font-size:10.5px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+section{display:flex;flex-direction:column;gap:4px}
+.sh{display:flex;align-items:baseline;gap:7px;padding-bottom:2px;border-bottom:2px solid #D97757}
+.sh .n{font-size:10px;font-weight:700;letter-spacing:.1em;color:#A84A26}
+.sh h2{margin:0;font-size:13px;font-weight:700;flex:1;line-height:1.2}
+.sh .ch{font-size:10px;color:#4A5263;white-space:nowrap}
+.rule{font-size:11px;font-weight:600;line-height:1.35;color:#1B2230;font-style:italic}
+ul,ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1.5px}
+li{position:relative;padding-left:11px;font-size:10.5px;line-height:1.36;text-wrap:pretty}
+ul li::before{content:"";position:absolute;left:1px;top:5.5px;width:4.5px;height:4.5px;border-radius:1px;background:#D97757}
+ol{counter-reset:m}
+ol li{padding-left:15px;counter-increment:m}
+ol li::before{content:counter(m);position:absolute;left:0;top:0;font-size:10px;font-weight:800;color:#A84A26}
+table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.28}
+th{background:#F3E5DC;text-align:left;font-weight:600;padding:2.5px 6px;border-bottom:1px solid #D9CFC4}
+td{padding:2.5px 6px;border-bottom:1px solid #E4DCD2;vertical-align:top}
+td:first-child{font-weight:600}
+.pb{background:#fff;border:1px solid #DDD5CB;border-radius:8px;padding:7px 10px;display:flex;flex-direction:column;gap:4px}
+.pb .t{display:flex;align-items:baseline;gap:7px}
+.pb .t h3{margin:0;font-size:12.5px;font-weight:700;flex:1}
+.pb .t span{font-size:10px;color:#4A5263}
+.pb .w{font-size:10.5px;line-height:1.35;color:#4A5263}
+.pb .w b{color:#1B2230}
+.pb .r{font-size:10.5px;line-height:1.35;font-weight:600;font-style:italic;border-top:1px dashed #DDD5CB;padding-top:4px}
+.ck{background:#1B2230;color:#FAF8F4;border-radius:8px;padding:9px 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ck h4{margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.1em;color:#E89A7E}
+.ck li{font-size:10px;color:#E9E4DC}
+.ck li::before{background:#E89A7E}
+.ck code{background:#2C3446;color:#FAF8F4}
+.cmds{display:flex;flex-direction:column;gap:3px;padding:2px 2px 0}
+.cmds h4{margin:0;font-size:10px;font-weight:700;letter-spacing:.1em;color:#A84A26;border-bottom:2px solid #D97757;padding-bottom:2px}
+.cmds .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;font-size:10px;line-height:1.35;color:#4A5263}
+.cmds .g code{color:#1B2230}
+footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:7px;border-top:1px solid #D9CFC4;font-size:9.5px;color:#4A5263;line-height:1.4}
+footer b{color:#1B2230}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+<header>
+<div>
+<div class="kick">CODING WITH CLAUDE · CHEAT SHEET · 1 OF 2</div>
+<h1>The Playbook on Two Pages</h1>
+<p class="lede">From typing code to directing it. How to steer Claude Code on real software, from your first session to your whole team.</p>
+</div>
+<div class="meta"><div class="pill">v2.0 · November 2026</div><div class="name">Daniel Wanja</div></div>
+</header>
+
+<div class="band">
+<div class="flow"><span class="l">The core workflow:</span><span class="s">Explore</span><span class="a">→</span><span class="s">Plan</span><span class="a">→</span><span class="s">Build in small steps</span><span class="a">→</span><span class="s">Verify each one</span><span class="a">→</span><span class="s dark">Commit</span></div>
+<div class="done">
+<div><b>A check that can fail</b>The typecheck, the tests that cover the change, and for UI the running app.</div>
+<div><b>Evidence, not claims</b>Claude shows the command and its output. “The tests pass” doesn’t count.</div>
+<div><b>A check that fits the risk</b>A shared rule needs unit and API tests; an access rule needs denial tests.</div>
+<div><b>You read the diff</b>Claude writes the code. A human owns the merge.</div>
+</div>
+</div>
+
+<div class="cols">
+<div class="col">
+
+<section>
+<div class="sh"><span class="n">LOOP</span><h2>Understand the loop you’re steering</h2><span class="ch">Ch 1</span></div>
+<div class="rule">Give Claude a clear goal, the right context, and a check it must pass before it’s done.</div>
+<ul>
+<li><b>Your first session edits nothing.</b> Ask how the code works before you change it.</li>
+<li><b>One task per context.</b> <code>/clear</code> between tasks; the old one stays in <code>/resume</code>. <code>/context</code> shows what’s using space.</li>
+<li><b>Start on the Opus tier.</b> Turn <code>/effort</code> up or down before you change models; <code>/usage</code> shows where the spend went.</li>
+</ul>
+<table><thead><tr><th>Permission mode</th><th>Runs without asking</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Manual (<code>default</code>)</td><td>Reads only</td><td>New repos, risky work</td></tr>
+<tr><td><code>acceptEdits</code></td><td>Reads, edits, common file commands</td><td>Edits you’ll review</td></tr>
+<tr><td><code>plan</code></td><td>Reads; doesn’t edit source files</td><td>Exploring, planning</td></tr>
+<tr><td><code>auto</code></td><td>Most actions; a classifier checks risky ones</td><td>Daily work you verify</td></tr>
+<tr><td><code>dontAsk</code></td><td>Pre-approved tools; the rest is denied</td><td>Locked-down scripts, CI</td></tr>
+<tr><td><code>bypassPermissions</code></td><td>All but deny and ask rules</td><td>Disposable containers only</td></tr>
+</tbody></table>
+<table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Do this</th></tr></thead><tbody>
+<tr><td>Big, wandering diff</td><td>Vague goal</td><td>Name files and a finish line</td></tr>
+<tr><td>Plausible but wrong rule</td><td>Missing context</td><td>Put the rule in <code>CLAUDE.md</code></td></tr>
+<tr><td>“Done,” but it isn’t</td><td>No feedback signal</td><td>Give it a check to run</td></tr>
+<tr><td>Same mistake after fixes</td><td>Polluted context</td><td><code>/clear</code>, rewrite the prompt</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<div class="sh"><span class="n">WORKFLOW</span><h2>Explore, plan, build, verify, commit</h2><span class="ch">Ch 2</span></div>
+<div class="rule">Explore, plan, then build in small steps that each end with a check you’ve seen pass.</div>
+<ul>
+<li><b>Be specific:</b> name the files, the limits, the edge cases and the command that proves it’s done. Hand over screenshots and errors.</li>
+<li><b>Plan mode</b> for unfamiliar code (<code>Shift+Tab</code>). Press <code>Ctrl+G</code> to edit the plan before you approve it.</li>
+<li><b>Fuzzy ask?</b> Let Claude interview you and write the spec. <b>One-sentence diff?</b> Skip the plan.</li>
+<li><b>Watch the first minute.</b> <code>Esc</code> interrupts; <code>Esc Esc</code> or <code>/rewind</code> restores code, conversation or both.</li>
+<li><b>Two failed corrections,</b> then <code>/clear</code> and a better prompt.</li>
+<li><b>Commit every green step;</b> git is the real undo. Let Claude write the commit and PR, then read both.</li>
+</ul>
+</section>
+
+</div>
+<div class="col">
+
+<section>
+<div class="sh"><span class="n">CONTEXT</span><h2>Tell Claude what it can’t see</h2><span class="ch">Ch 3</span></div>
+<div class="rule">Give Claude the few things it can’t learn from the code, in the place where each one belongs.</div>
+<table><thead><tr><th>Kind of context</th><th>Where it goes</th><th>When it loads</th></tr></thead><tbody>
+<tr><td>Facts every task needs</td><td><code>CLAUDE.md</code></td><td>Every session</td></tr>
+<tr><td>Rules for one area</td><td><code>.claude/rules/</code> + <code>paths</code></td><td>When Claude touches a match</td></tr>
+<tr><td>Your own preferences</td><td><code>CLAUDE.local.md</code></td><td>Every session, just you</td></tr>
+<tr><td>A repeatable procedure</td><td>A Skill</td><td>Description always; body on use</td></tr>
+<tr><td>Parallel or noisy side work</td><td>A subagent</td><td>Own window; a summary returns</td></tr>
+<tr><td>Live system state</td><td>An MCP server</td><td>Names up front; output on use</td></tr>
+<tr><td>Must happen every time</td><td>A hook</td><td>Runs as code, not context</td></tr>
+</tbody></table>
+<ul>
+<li><b><code>CLAUDE.md</code>:</b> commands (including one test file), rules, house libraries, gotchas. Under 200 lines. <code>/init</code>, then cut what Claude can read in the code.</li>
+<li><b>Long work:</b> write progress to a file so a fresh session can pick it up.</li>
+</ul>
+</section>
+
+<section>
+<div class="sh"><span class="n">CHECK</span><h2>Give Claude a check it can run</h2><span class="ch">Ch 4</span></div>
+<div class="rule">Lock the tests, then let Claude make them pass.</div>
+<ul>
+<li><b>A <code>Stop</code> hook</b> runs your fastest check, so “the checks pass” is a gate, not a request.</li>
+<li><b>Bug?</b> Reproduce it with a failing test first. A test you haven’t seen fail can’t be trusted.</li>
+<li><b>Test at the lowest layer that can catch it:</b> unit → API → access rules → browser.</li>
+<li><b><code>/verify</code></b> on app changes: Claude runs the app and looks at the result.</li>
+<li><b>Smells:</b> asserts nothing · mocks the subject · flaky waits · coverage theater · a quiet rewrite of an expected value. Read test diffs first.</li>
+</ul>
+</section>
+
+<section>
+<div class="sh"><span class="n">ENFORCE</span><h2>Enforce what can’t have exceptions</h2><span class="ch">Ch 5</span></div>
+<div class="rule">If a rule can’t have exceptions, make Claude Code enforce it.</div>
+<ul>
+<li><b><code>CLAUDE.md</code> asks;</b> deny rules, hooks and managed settings enforce.</li>
+<li><b>Committed settings:</b> allow the loop, ask before push, deny secrets and deploys. Deny beats ask beats allow.</li>
+<li><b>Hooks</b> for non-negotiables: a <code>PreToolUse</code> script that exits 2 blocks the action.</li>
+<li><b>A deny rule is a guardrail; the sandbox is the wall.</b> <code>/sandbox</code>; strict mode sets <code>allowUnsandboxedCommands: false</code>.</li>
+<li><b>Keep the enforced set small,</b> and let Claude weigh the rest.</li>
+</ul>
+</section>
+
+</div>
+</div>
+
+<footer>
+<span>From <b>Coding with Claude: A Developer’s Playbook</b>, v2.0 · CC BY 4.0 · n-so.com</span>
+<span style="flex-shrink:0">Independent; not affiliated with Anthropic.</span>
+</footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+<header>
+<div>
+<div class="kick">CODING WITH CLAUDE · CHEAT SHEET · 2 OF 2</div>
+<h1>The Playbooks and the Team</h1>
+<p class="lede">Five playbooks for the work developers bring to Claude Code, then review and rollout. Each chapter has a full checklist; Appendix A collects them.</p>
+</div>
+<div class="meta"><div class="pill">v2.0 · November 2026</div><div class="name">Daniel Wanja</div></div>
+</header>
+
+<div class="cols">
+<div class="col">
+
+<div class="pb">
+<div class="t"><h3>Ship a feature as one slice</h3><span>Ch 6</span></div>
+<div class="w"><b>Use when</b> one user outcome crosses layers: data, access rules, shared logic, API, client, screen, tests.</div>
+<ol>
+<li>Write the slice spec before you open a session.</li>
+<li>Turn it into an ordered plan, and check the plan four ways.</li>
+<li>Build bottom-up, one layer per step, with a check at each.</li>
+<li>Changing a rule? Map every place it lives; let the compiler find the rest.</li>
+<li>Ship a rule change dark; backfill with a human at the controls.</li>
+<li>Finish with a fresh review and a PR that tells the story.</li>
+</ol>
+<div class="r">The UI explains; the server enforces.</div>
+</div>
+
+<div class="pb">
+<div class="t"><h3>Integrate an API you don’t own</h3><span>Ch 7</span></div>
+<div class="w"><b>Use when</b> your code calls an outside API: payments, rates, maps, a partner.</div>
+<ol>
+<li>Put the provider’s contract in the repo.</li>
+<li>Have a subagent research the library; record the choice in <code>CLAUDE.md</code>.</li>
+<li>Tell Claude what the runtime hides.</li>
+<li>Test against recorded reality, then break the configuration on purpose.</li>
+<li>Enforce the choice in review and lint.</li>
+</ol>
+<div class="r">Let a library do the plumbing; hand-write only your rules.</div>
+</div>
+
+<div class="pb">
+<div class="t"><h3>Design the contract, then build to it</h3><span>Ch 8</span></div>
+<div class="w"><b>Use when</b> someone else calls your endpoint: another team, a mobile app, a partner or an agent.</div>
+<ol>
+<li>Pick one source of truth, and generate the rest.</li>
+<li>Design the contract in plan mode; commit it before any route.</li>
+<li>Review it as an outsider would.</li>
+<li>Build each endpoint with a Skill; a drift test holds the line.</li>
+<li>Test it with an agent; expose only the smallest tool.</li>
+</ol>
+<div class="r">Agents read your descriptions literally: write them for a new hire.</div>
+</div>
+
+<div class="cmds">
+<h4>COMMANDS USED MOST</h4>
+<div class="g">
+<span><code>/clear</code> new task, fresh context</span>
+<span><code>/context</code> what's loaded</span>
+<span><code>/rewind</code> restore code or chat</span>
+<span><code>/effort</code> how hard it thinks</span>
+<span><code>/usage</code> where the spend went</span>
+<span><code>/code-review</code> fresh bug hunt</span>
+</div>
+</div>
+
+</div>
+<div class="col">
+
+<div class="pb">
+<div class="t"><h3>Modernize legacy code without changing what it does</h3><span>Ch 9</span></div>
+<div class="w"><b>Use when</b> the old app’s behavior is the spec: a framework, language or stack migration.</div>
+<ol>
+<li>Map the old app; spend your own hours on the map.</li>
+<li>Build the judge (parity cases) before you translate a line.</li>
+<li>Decide the target once; show Claude one finished screen.</li>
+<li>Convert in slices, not layers.</li>
+<li>Prove parity on behavior, screens and data, then cut over.</li>
+</ol>
+<div class="r">Reconcile counts and money to the cent before you switch.</div>
+</div>
+
+<div class="pb">
+<div class="t"><h3>Ship the whole pie</h3><span>Ch 10</span></div>
+<div class="w"><b>Use when</b> an oracle can say “done” (the old app, or the designs) and you could throw the result away.</div>
+<ol>
+<li>Write a brief: end state, validation, scope, guardrails, a cap, a sign-off.</li>
+<li>Seal the run in a worktree, with permissions for unattended work.</li>
+<li>Read its first turn before the long part starts.</li>
+<li>Set the <code>/goal</code>, and cap the run from outside.</li>
+<li>Grade it with a judge that didn’t build it.</li>
+<li>Land the result as slices.</li>
+</ol>
+<div class="r">The run is a draft: rerun rather than patch a bad foundation.</div>
+</div>
+
+<section>
+<div class="sh"><span class="n">REVIEW</span><h2>Review what Claude writes</h2><span class="ch">Ch 11</span></div>
+<ul>
+<li><b>The writer never grades its own work.</b> <code>/code-review</code> hunts bugs; a read-only reviewer subagent checks the spec.</li>
+<li><b>Ask for correctness gaps, skip style,</b> and judge each finding yourself.</li>
+<li><b>Look for</b> files out of scope, invented APIs, swallowed errors, duplicated logic, new dependencies, looser access checks.</li>
+<li><b>Every input can carry instructions.</b> A human merges; branch protection has the last word.</li>
+</ul>
+</section>
+
+<section>
+<div class="sh"><span class="n">TEAM</span><h2>Scale it to the team and CI</h2><span class="ch">Ch 12</span></div>
+<ul>
+<li><b>Commit the setup:</b> <code>CLAUDE.md</code>, settings, rules, Skills, agents, hooks, <code>.mcp.json</code>. Review it like code.</li>
+<li><b>In CI:</b> <code>claude --bare -p</code>, narrow <code>--allowedTools</code>, <code>dontAsk</code>, <code>--max-turns</code>. Never pair untrusted input with a token that can push.</li>
+<li><b>Parallel work</b> in worktrees: <code>claude --worktree name</code>.</li>
+<li><b>Measure</b> cycle time, rework and escaped defects, not lines of code.</li>
+</ul>
+</section>
+
+</div>
+</div>
+
+<div class="ck">
+<div><h4>SET UP ONCE</h4><ul>
+<li>Commands in <code>CLAUDE.md</code>, incl. one test file</li>
+<li>Area rules in <code>.claude/rules/</code>; procedures in Skills</li>
+<li>Committed allow / ask / deny settings</li>
+<li>A <code>Stop</code> hook with your fastest check</li>
+<li>Sandbox on for anything sensitive</li>
+</ul></div>
+<div><h4>EVERY TASK</h4><ul>
+<li><code>/clear</code> between tasks</li>
+<li>Plan for unfamiliar code</li>
+<li>Name files, limits, the proof of done</li>
+<li>Bug? Failing test first</li>
+<li>Small steps; commit each green one</li>
+</ul></div>
+<div><h4>BEFORE MERGE</h4><ul>
+<li>Fresh-context review against the spec</li>
+<li>Read test diffs first</li>
+<li>Evidence, not claims</li>
+<li>A human merges</li>
+</ul></div>
+<div><h4>UNATTENDED</h4><ul>
+<li>Done defined, a self-check, limited reach</li>
+<li>A turn or budget cap on <code>-p</code></li>
+<li>A person signs off</li>
+</ul></div>
+</div>
+
+<footer>
+<span>Commands change; check <b>code.claude.com/docs</b> · n-so.com · github.com/danielwanja/acme-expenses</span>
+<span style="flex-shrink:0">Independent; not affiliated with Anthropic.</span>
+</footer>
+</div>
+
+</body>
+</html>

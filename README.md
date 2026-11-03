@@ -9,7 +9,7 @@ Two free books by [Daniel Wanja](https://n-so.com/) on building software with Cl
 | **What it gives you** | Twelve principles for designing AI systems that work | How to steer Claude Code, plus playbooks: feature slices, APIs, legacy migration, whole-app runs, team rollout |
 | **Version** | 1.2 (November 2026), 74 pages | 2.0 (November 2026), 105 pages |
 | **Download** | [PDF](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-v1.2.pdf) · [EPUB](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-v1.2.epub) | [PDF](coding-with-claude/downloads/Coding-with-Claude-A-Developers-Playbook-v2.0.pdf) · [EPUB](coding-with-claude/downloads/Coding-with-Claude-A-Developers-Playbook-v2.0.epub) |
-| **Also** | [Cheat sheet](architecting-with-claude/downloads/Architecting-with-Claude-Cheat-Sheet-v1.1.pdf) · [Slides](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-Slides-v1.1.pdf) · [Best practices](architecting-with-claude/downloads/Architecting-with-Claude-Best-Practices-v1.0.pdf) | Code: [acme-expenses](https://github.com/danielwanja/acme-expenses), one tagged commit per chapter |
+| **Also** | [Cheat sheet](architecting-with-claude/downloads/Architecting-with-Claude-Cheat-Sheet-v1.1.pdf) · [Slides](architecting-with-claude/downloads/Architecting-with-Claude-The-Principles-Slides-v1.1.pdf) · [Best practices](architecting-with-claude/downloads/Architecting-with-Claude-Best-Practices-v1.0.pdf) | [Cheat sheet](coding-with-claude/downloads/Coding-with-Claude-Cheat-Sheet-v2.0.pdf) · Code: [acme-expenses](https://github.com/danielwanja/acme-expenses), one tagged commit per chapter |
 | **Blog post** | [Architecting with Claude: The Principles](https://n-so.com/blog/architecting-with-claude-the-principles/) | [Coding with Claude: A Developer's Playbook](https://n-so.com/blog/coding-with-claude-a-developers-playbook/) |
 | **References** | [REFERENCES.md](architecting-with-claude/REFERENCES.md) (as of Oct 31, 2026) | [REFERENCES.md](coding-with-claude/REFERENCES.md) (as of Nov 3, 2026) |
 
@@ -25,9 +25,10 @@ architecting-with-claude/
   cheat-sheet/    the one-page cheat sheet (HTML) and its PDF export script
   REFERENCES.md   the official pages the book was written against, dated
 coding-with-claude/
-  downloads/      PDF and EPUB
+  downloads/      PDF and EPUB, cheat sheet
   manuscript/     the book's Markdown source and cover images
   build/          build script, pandoc metadata, styles, Lua filter, cover script
+  cheat-sheet/    the two-page cheat sheet (HTML) and its PDF export script
   REFERENCES.md   the official pages the book was written against, dated
 docs/
   HOW-IT-WAS-MADE.md

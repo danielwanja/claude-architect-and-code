@@ -5,6 +5,7 @@
 How to work with Claude Code on real software: the loop you're steering, the explore, plan, build, verify, commit workflow, the context Claude can't see on its own, checks it can run, and rules it can't bend. Then five playbooks (a feature as one slice, an API you don't own, an API contract you design, a legacy migration, a whole app in one long run) and how to take it to a team and CI. Every chapter ends with a checklist you can apply to your own repo. One running example, Acme Expenses, shows each step on a TypeScript, React and Firebase stack.
 
 - **Read it:** [PDF](downloads/Coding-with-Claude-A-Developers-Playbook-v2.0.pdf) · [EPUB](downloads/Coding-with-Claude-A-Developers-Playbook-v2.0.epub)
+- **Cheat sheet:** [the playbook on two pages](downloads/Coding-with-Claude-Cheat-Sheet-v2.0.pdf) (PDF, US Letter); source in `cheat-sheet/`
 - **Code:** [github.com/danielwanja/acme-expenses](https://github.com/danielwanja/acme-expenses), one tagged commit per chapter (`ch01-03`, `ch02`, `ch04` … `ch12`, plus `ch06-slice` and the Chapter 4 exercise branch `exercise/ch04-receipt-bug`)
 - **Sources:** [REFERENCES.md](REFERENCES.md), as of November 3, 2026
 - **Story behind it:** [n-so.com/blog/coding-with-claude-a-developers-playbook](https://n-so.com/blog/coding-with-claude-a-developers-playbook/)
@@ -27,4 +28,4 @@ How to work with Claude Code on real software: the loop you're steering, the exp
 | 1.1 | Nov 2026 | Aligned with Anthropic's rewritten best-practices page; $75 auto-approval rule; Stop hook, rule scopes and scheduled runs; fixes found while building the companion app |
 | 1.0 | Nov 2026 | First release |
 
-Build it yourself with `build/build.sh` (see the [main README](../README.md)).
+Build it yourself with `build/build.sh` (see the [main README](../README.md)). To regenerate the cheat sheet: `node cheat-sheet/export.js "$PWD/cheat-sheet/cheat-sheet.html" out`, with Playwright installed. It writes `out.pdf` and a PNG of each page.
