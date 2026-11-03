@@ -40,10 +40,11 @@ Acme also has its own versioned REST API, served under `/api/v1/...`. Accounting
 The new Acme runs on a stack many teams will recognize:
 
 - An npm-workspaces monorepo on Node.js 24 LTS, in strict TypeScript.
-- `apps/web`: a Vite + React single-page app, served by Firebase Hosting.
+- `apps/web`: a Vite + React single-page app, served by Firebase Hosting. It loads server data through TanStack Query.
 - `apps/api`: a plain Express 5 app wrapped in one Cloud Functions for Firebase (2nd gen) HTTPS function named `api`. A Hosting rewrite sends `/api/**` to it. Middleware verifies Firebase Auth ID tokens.
 - `packages/shared`: Zod schemas and types (the single contract), the business rules, and a generator that writes a committed OpenAPI 3.1 file, `openapi.yaml`.
 - Firestore for data, with Security Rules in `firestore.rules`.
+- ky for HTTP calls, in the browser and to outside services. Chapter 5 explains why Acme uses libraries for that plumbing instead of writing its own.
 - Tests with Vitest, supertest, `@firebase/rules-unit-testing` and Playwright. Everything runs locally against the Firebase Local Emulator Suite.
 
 Claude Code connects to two MCP servers, Firebase and Playwright, through a checked-in `.mcp.json`. Chapter 3 sets them up.
@@ -62,7 +63,7 @@ acme-expenses/
 ├── package.json            # workspaces: apps/*, packages/*, tools/*
 ├── apps/
 │   ├── web/                # Vite + React SPA
-│   │   ├── src/
+│   │   ├── src/            # http.ts (ky), queryClient.ts, queries/
 │   │   ├── e2e/            # Playwright specs
 │   │   └── playwright.config.ts
 │   └── api/                # Cloud Functions for Firebase source
@@ -71,7 +72,7 @@ acme-expenses/
 │       │   ├── app.ts      # Express 5 app, no firebase-functions imports
 │       │   ├── middleware/auth.ts
 │       │   ├── routes/expenses.ts
-│       │   └── services/   # fx-client.ts, other services
+│       │   └── services/   # fx-client.ts (ky), fx-rates.ts, others
 │       ├── test/           # Vitest + supertest
 │       ├── .env            # non-secret params
 │       ├── .secret.local   # emulator-only secrets (git-ignored)

@@ -357,6 +357,8 @@ and no fixed waits. Run npm run test:e2e and paste the result.
 
 Keep the end-to-end suite small. These tests are the slowest and the most likely to flake, so they cover paths a user takes, not every rule. The auto-approval boundary belongs in the unit tests, where a failure points at one function. If an end-to-end test fails and no lower test does, that's a signal: write the missing unit or API test first, then fix the bug.
 
+Screens and hooks that load data through TanStack Query sit in between, and Vitest with Testing Library covers them. Give each test a fresh `QueryClient` with `retry: false`, as the [TanStack Query testing guide](https://tanstack.com/query/latest/docs/framework/react/guides/testing) recommends. A failing request then fails at once instead of retrying behind the test's back, and no cache leaks from one test into the next. Mock the app's Firebase module and stub `fetch`: those are the boundaries. The helpers are in `apps/web/src/test/render.tsx`, and Chapter 8 puts them to work.
+
 For legacy code, the same tools pin today's behavior before you change it. Chapter 4 covers those characterization tests.
 
 ## Spot the smells, then review the tests in a fresh session

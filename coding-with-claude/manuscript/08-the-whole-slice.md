@@ -8,7 +8,7 @@ A store manager archived forty tags. Six failed quietly, and the wrong prices st
 
 ## Handoffs are where features break
 
-A feature in Acme Expenses touches a lot of places. Firestore data, `firestore.rules`, a rule in `packages/shared/src/rules`, a route and a service in `apps/api`, a client call and a screen in `apps/web`, tests at four levels, and `openapi.yaml`. Split that work by layer and every boundary becomes a handoff. Every handoff is a place where two people's assumptions drift apart.
+A feature in Acme Expenses touches a lot of places. Firestore data, `firestore.rules`, a rule in `packages/shared/src/rules`, a route and a service in `apps/api`, query hooks and a screen in `apps/web`, tests at four levels, and `openapi.yaml`. Split that work by layer and every boundary becomes a handoff. Every handoff is a place where two people's assumptions drift apart.
 
 The drift looks the same on every team:
 
@@ -41,9 +41,7 @@ Edit what comes back. The draft is a starting point, and you are the one who kno
 # Slice: Bulk-approve expenses
 
 ## Outcome
-A manager approves up to 20 pending expenses from their team in one
-action, instead of opening each one.
-
+A manager approves up to 20 pending team expenses in one action.
 ## Acceptance criteria
 - On Pending approvals, a manager selects 1 to 20 expenses and
   approves them with one click and one confirmation.
@@ -55,36 +53,28 @@ action, instead of opening each one.
   rejects more than 20 IDs, or duplicate IDs, with a 400.
 - Sending the same request twice approves nothing twice.
 - Non-managers get a 403. Unauthenticated calls get a 401.
-
 ## Layers touched
 shared (schema, rule), firestore.rules (tests only), api (route,
-service), openapi.yaml, web (client call, Pending approvals), e2e.
-
+service), openapi.yaml, web (query hooks, Pending approvals), e2e.
 ## Data changes
 Add approvedVia: "single" | "bulk" to approved expenses. Old
 documents have no value; read them as "single". No backfill.
-
 ## Rule changes
 Approval logic unchanged. Add MAX_BULK_APPROVE = 20 and
 planBulkApproval(), which runs the existing checkApproval() on
 each expense and keeps its reason for every skip.
-
 ## API changes
 POST /api/v1/expenses/bulk-approve, body { expenseIds: string[] }.
 200: { results: [{ expenseId, outcome, reason? }] }, where outcome
 is "approved" or "skipped". Errors use the standard error shape.
-
 ## UI states
 Empty, selecting (count shown), over limit, confirming, submitting,
-done ("12 approved, 1 skipped" plus reasons), error (nothing
-changed, retry).
-
+done ("12 approved, 1 skipped" + reasons), error (nothing changed, retry).
 ## Tests
 Unit: planBulkApproval cases; schema at 0, 1, 20, 21, duplicates.
 Rules: a manager's client can't set status to approved.
 API (emulator): happy path, mixed results, 21 IDs, 401, 403, repeat.
 E2E: a manager selects three, approves, and sees the summary.
-
 ## Out of scope
 Bulk reject. Select-all across pages. Finance second approval
 (separate slice). Email notifications for bulk actions.
@@ -103,7 +93,7 @@ Start a fresh session (or `/clear` the old one) so the only context is the spec 
 /plan Read docs/slices/bulk-approve.md and the files it touches:
 packages/shared/src/rules/approval.ts, apps/api/src/routes/expenses.ts,
 apps/api/src/services/approvals.ts, firestore.rules and
-apps/web/src/approvals/. Plan the slice bottom-up, one step per layer.
+apps/web/src/. Plan the slice bottom-up, one step per layer.
 For each step, list the files, the tests you will write first, and
 the command that proves the step. Map every acceptance criterion to a
 test. List your assumptions and open questions at the end.
@@ -129,7 +119,7 @@ Bottom-up is not a style preference. Each layer consumes the one below it. If yo
 | 1 | Shared schema and `planBulkApproval` | `npm test`, `npm run typecheck` |
 | 2 | Rules test: clients can't approve | `npm run test:emu` |
 | 3 | API service, route, `openapi.yaml` | `npm run test:emu` |
-| 4 | Web client call | `npm run typecheck` |
+| 4 | Web `useBulkApprove` hook | `npm test`, `npm run typecheck` |
 | 5 | Pending approvals screen states | `npm test`, a look in `npm run dev` |
 | 6 | End-to-end flow | `npm run test:e2e` |
 
@@ -235,9 +225,28 @@ export async function bulkApprove(approver: Approver, ids: string[]) {
 
 The route validates with `BulkApproveRequest`, returns 403 for non-managers, calls the service, and parses its own response with `BulkApproveResponse` before sending it. Because CLAUDE.md says every API change updates `openapi.yaml` and its contract tests, the plan's step 3 includes running the generator in `packages/shared` and committing the new spec. Look at that diff yourself. It is the cleanest summary of what partners and agents will see.
 
-### Steps 4 to 6: client, screen, end to end
+### Steps 4 to 6: hooks, screen, end to end
 
-The client call is a few lines, typed by the shared schema. The screen is where the whole-slice approach pays off. Watch this map:
+Step 4 is where Claude is most tempted to hand-roll: a `fetch` in a `useEffect` and a `reload()` after the call. The House libraries section in `CLAUDE.md` (Chapter 3) rules that out, so name it in the step prompt and check the diff against it. The result is one mutation next to the existing `usePendingApprovals` hook:
+
+```ts
+// apps/web/src/queries/approvals.ts (excerpt)
+/** One call for up to MAX_BULK_APPROVE; the result lists each outcome. */
+export function useBulkApprove() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: bulkApprove,
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: approvalKeys.all }),
+  });
+}
+```
+
+`bulkApprove` in `api.ts` is one ky call, validated with `BulkApproveResponse`. Every approvals key starts with `approvalKeys.all`, so the invalidation refreshes the pending list. Because `onSuccess` returns that promise, `isPending` stays true until the fresh list lands. Acme's `QueryClient` retries queries, never mutations, which is right for a write: the spec's "retry" state leaves that choice to the manager.
+
+Step 4's proof is a hook test on Chapter 7's helpers, with a stubbed `fetch`. Ask Claude to prove the spec's promise: after a bulk approve succeeds, the pending list has already been fetched again, and a failed one is sent once and changes nothing. The test is `apps/web/src/queries/approvals.test.tsx` at tag `ch08`.
+
+On the screen, `usePendingApprovals` already supplies the list with its loading and error states. `useBulkApprove()` maps onto the spec's UI states: `isPending` is "submitting," `isError` is "error," and `data` holds the results for the summary. That summary is where the whole-slice approach pays off. Watch this map:
 
 ```tsx
 // apps/web/src/approvals/BulkApproveSummary.tsx (excerpt)
@@ -281,7 +290,7 @@ feat(shared): add bulk-approve schema and planBulkApproval
 test(rules): pin that clients cannot approve expenses
 feat(api): add POST /api/v1/expenses/bulk-approve
 docs(api): regenerate openapi.yaml for bulk approve
-feat(web): add bulkApprove client call
+feat(web): add the useBulkApprove hook
 feat(web): add selection and summary to Pending approvals
 test(e2e): manager bulk-approves three expenses
 ```

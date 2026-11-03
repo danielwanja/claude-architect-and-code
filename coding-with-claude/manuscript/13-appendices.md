@@ -59,9 +59,10 @@ Use it when you integrate an external API (Chapter 5).
 
 ```text
 # Prompt
-Using only docs/fx-api/openapi.yaml, write apps/api/src/services/fx-client.ts.
-Validate every response with Zod at the boundary. Add a timeout and
-retries with backoff for GET calls only. Cache rates per currency per day.
+Using only docs/fx-api/openapi.yaml and the house libraries in
+CLAUDE.md, write apps/api/src/services/fx-client.ts. Put timeouts and
+retries on one ky instance; write no retry loop. Validate with
+.json(Schema). Cache in Firestore: in Cloud Functions a Map isn't one.
 If the spec doesn't define something you need, stop and ask.
 ```
 
@@ -223,7 +224,7 @@ Four files make up Acme's shared Claude Code setup. All four are committed, revi
 
 ### Project CLAUDE.md
 
-This is the full version of the canonical file from Chapter 3. Add Chapter 6's "API versioning" section to it too. API-only rules, such as keeping `app.ts` free of `firebase-functions` imports, stay in `.claude/rules/api.md`. Keep yours under 200 lines. For each line, ask two questions: could Claude find this by reading the code, and would it actually go and look? If both answers are yes, leave it out. That's why there's no description of the architecture or the folders.
+This is the full version of the canonical file from Chapter 3. Add Chapter 6's "API versioning" section between the rules and the house libraries, where the repo's copy has it. API-only rules, such as keeping `app.ts` free of `firebase-functions` imports, stay in `.claude/rules/api.md`. Keep yours under 200 lines. For each line, ask two questions: could Claude find this by reading the code, and would it actually go and look? If both answers are yes, leave it out. That's why there's no description of the architecture or the folders. The "House libraries" section is there for the opposite reason: Claude can see which packages are installed, but not that you never want a hand-written retry loop or cache.
 
 ```markdown
 # Acme Expenses
@@ -251,6 +252,19 @@ This is the full version of the canonical file from Chapter 3. Add Chapter 6's "
   submit; over $2,500 needs Finance after the manager.
 - Never read, print or log secrets. The FX key comes from defineSecret.
 
+## House libraries
+- HTTP: ky. Configure timeout and retry on the instance; never write
+  retry loops, backoff or Retry-After handling by hand.
+- React server state: TanStack Query. No fetching in useEffect.
+  Query keys come from the factories in apps/web/src/queries.
+- Validate every response with the @acme/shared Zod schema
+  (ky's .json(Schema)).
+- Ask before adding a dependency that overlaps one of these.
+```
+
+The file continues with the gotchas, the workflow and the compaction notes:
+
+```markdown
 ## Gotchas
 - packages/shared/openapi.yaml is generated from Zod. Don't hand-edit.
 - Emulator suites share ports and the demo-acme project: one at a time.
@@ -283,10 +297,8 @@ Commit this as `.claude/settings.json`. Settings files are strict JSON, so no co
       "Bash(npm run lint)",
       "Bash(npm run test:emu)",
       "Bash(npm run test:e2e)",
-      "Bash(git status *)",
-      "Bash(git diff *)",
-      "Bash(git log *)",
-      "Bash(git commit *)"
+      "Bash(git status *)", "Bash(git diff *)",
+      "Bash(git log *)", "Bash(git commit *)"
     ],
     "ask": ["Bash(git push *)", "Bash(npm install *)"],
     "deny": [
@@ -298,22 +310,15 @@ Commit this as `.claude/settings.json`. Settings files are strict JSON, so no co
     ]
   },
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh"
-          }
-        ]
-      }
-    ]
+    "PreToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh"
+      }]
+    }]
   },
-  "sandbox": {
-    "enabled": true,
-    "failIfUnavailable": true
-  }
+  "sandbox": { "enabled": true, "failIfUnavailable": true }
 }
 ```
 

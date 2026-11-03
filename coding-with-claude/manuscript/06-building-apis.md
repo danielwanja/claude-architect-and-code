@@ -65,7 +65,7 @@ registry.registerPath({
 });
 ```
 
-A small build function turns the registry into a document, and a script writes it to `packages/shared/openapi.yaml`.
+Chapter 5's `GET /v1/fx/rate` is registered the same way, from `FxRateQuery` and `FxRate`, so the web app's rate preview has a contract too. A small build function turns the registry into a document, and a script writes it to `packages/shared/openapi.yaml`.
 
 ```ts
 // packages/shared/src/openapi/build.ts
@@ -293,14 +293,13 @@ If you want the server itself to refuse off-contract traffic, add `express-opena
 
 The CLAUDE.md rule "every API change updates openapi.yaml and its contract tests" now has teeth. If Claude forgets either half, a test fails, and Claude sees it before you do.
 
-The same spec gives partners, and Acme's own web app, a typed client:
+The same spec gives partners a typed client in their own repo:
 
 ```bash
-npx openapi-typescript packages/shared/openapi.yaml \
-  -o apps/web/src/api-schema.d.ts
+npx openapi-typescript openapi.yaml -o src/acme-api.d.ts
 ```
 
-The generated `paths` and `components` types pair with `openapi-fetch` for typed calls. One caveat from the stack research: `openapi-typescript` declares a peer dependency on TypeScript 5, so expect a peer warning on newer TypeScript. Any OpenAPI viewer can render the same file as reference docs.
+The generated `paths` and `components` types pair with [openapi-fetch](https://openapi-ts.dev/openapi-fetch/) for typed calls, and `openapi-react-query` wraps those in TanStack Query hooks. Generated types are compile-time only, so a careful partner still validates responses. Acme's own web app skips this step. It imports the Zod schemas from `@acme/shared`, which check at runtime too. One caveat from the stack research: `openapi-typescript` declares a peer dependency on TypeScript 5, so expect a peer warning on newer TypeScript. Any OpenAPI viewer can render the same file as reference docs.
 
 ## Design for callers that read your docs literally
 
@@ -321,7 +320,7 @@ Two details from the article are worth knowing. In its tests, concise responses 
 
 Descriptions matter more than you'd expect. The article describes Claude adding the current year to search queries until the team fixed the tool's description. Your `summary` and `description` fields in the registry are prompts. Write them with the same care.
 
-For Acme, the agent-shaped endpoint is `GET /api/v1/approvals/pending`. It uses the manager's ID token and returns only expenses waiting for that manager. The summary view has five fields per item: `expenseId`, `employeeName`, `amountDisplay`, `category` and `ageDays`. The full view adds dates, the converted amount and the employee's note.
+For Acme, the agent-shaped endpoint is `GET /api/v1/approvals/pending`. It uses the manager's ID token and returns only expenses waiting for that manager. The summary view has five fields per item: `expenseId`, `employeeName`, `amountDisplay`, `category` and `ageDays`. The full view adds dates, the converted amount and the employee's note. The web app's Pending approvals screen reads the same endpoint, through its `usePendingApprovals` hook.
 
 Then test it the way the article suggests: give an agent realistic tasks with answers you can check, read the transcripts, and improve what confused it.
 

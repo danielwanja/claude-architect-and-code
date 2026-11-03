@@ -172,13 +172,13 @@ Ask Claude to append to the report file after every commit: what passed, what's 
 
 ### Use /batch when the pie is one change, repeated
 
-Some whole-codebase work isn't an app. It's one mechanical change across many files, such as moving every screen in `apps/web` from raw `fetch()` calls to the typed API client. For that, the commands page lists `/batch`:
+Some whole-codebase work isn't an app. It's one mechanical change across many files, such as moving every screen of an older React app from `useEffect` fetching to TanStack Query hooks. For that, the commands page lists `/batch`:
 
 ```text
-/batch move every fetch() call in apps/web/src to the typed api client
+/batch move useEffect data fetching in src/screens to TanStack Query hooks
 ```
 
-It researches the codebase, splits the work into 5 to 30 independent units, and shows you the plan. Once you approve, one background subagent per unit works in its own worktree, implements its unit, runs the tests, and publishes its change as a PR. That's a whole pie that arrives already sliced. Use it only when the units really are independent. A new app, where the report screen depends on the report route, needs one run that sees everything.
+Before you run it, land the shared part in a commit of its own: the `QueryClient`, its provider and the key factories. Then every unit builds on the same foundation instead of inventing its own. `/batch` researches the codebase, splits the work into 5 to 30 independent units, and shows you the plan. Once you approve, one background subagent per unit works in its own worktree, implements its unit, runs the tests, and publishes its change as a PR. That's a whole pie that arrives already sliced. Use it only when the units really are independent. A new app, where the report screen depends on the report route, needs one run that sees everything.
 
 ## Grade it with a judge that didn't build it
 

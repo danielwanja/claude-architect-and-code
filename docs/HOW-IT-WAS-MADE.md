@@ -18,6 +18,7 @@ Both books were written with Claude, in conversation with the author, over a few
 - **Docs move fast.** On the day *Coding with Claude* v1.0 was finished, Anthropic's Claude Code best-practices page was rewritten. Version 1.1 followed the same evening. That is why the references are dated and the books avoid version numbers.
 - **Writing code from a book finds the book's bugs.** Building the app from the manuscript's snippets was the most effective review step.
 - **A fresh reviewer beats self-review.** The fact-checkers found errors the writers had read past.
+- **The author's read catches what the pipeline can't.** In v1.2, Chapter 5 had readers hand-write an HTTP client with its own retry loop and cache. The fact-checkers had checked that the code was correct. It took the author to point out it was the wrong advice, because good libraries already do this. Version 1.3 has Claude research the libraries first, and records the choice in CLAUDE.md.
 
 ## What a human did
 

@@ -121,3 +121,11 @@ The official docs behind the Acme Expenses reference architecture and code.
 | [Playwright web server](https://playwright.dev/docs/test-webserver) | Starting the app and emulators before tests | 7 |
 | [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) | The approvals MCP server | 6 |
 | [Node.js releases](https://nodejs.org/en/about/previous-releases) | Why the book targets Node 24 LTS | Intro |
+| [ky](https://github.com/sindresorhus/ky#readme) | HTTP client: timeout, retry, Retry-After and schema validation | 5 |
+| [axios-retry](https://github.com/softonic/axios-retry#readme) | The axios alternative and its retry defaults | 5 |
+| [openapi-fetch](https://openapi-ts.dev/openapi-fetch/) | Typed clients generated from an OpenAPI spec | 5, 6 |
+| [TanStack Query](https://tanstack.com/query/latest/docs/framework/react/quick-start) | React server state: caching, retries, invalidation | 5, 7, 8, 9, 10 |
+| [TanStack Query testing](https://tanstack.com/query/latest/docs/framework/react/guides/testing) | A fresh QueryClient per test, with retries off | 7, 8 |
+| [RTK Query](https://redux.js.org/toolkit/rtk-query/overview) | The Redux alternative | 5 |
+| [Cloud Functions tips](https://firebase.google.com/docs/functions/tips) | Why in-memory state isn't shared between instances | 5 |
+| [Firestore quotas](https://firebase.google.com/docs/firestore/quotas) | Document size limits for the rates cache | 5 |

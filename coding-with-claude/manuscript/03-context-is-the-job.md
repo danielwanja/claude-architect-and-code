@@ -57,12 +57,21 @@ The rest of this chapter fills in that table for Acme.
 - Every API change updates openapi.yaml and its contract tests.
 - Run typecheck and the affected tests before you say a task is done.
 
+## House libraries
+- HTTP: ky. Configure timeout and retry on the instance; never write
+  retry loops, backoff or Retry-After handling by hand.
+- React server state: TanStack Query. No fetching in useEffect.
+  Query keys come from the factories in apps/web/src/queries.
+- Validate every response with the @acme/shared Zod schema
+  (ky's .json(Schema)).
+- Ask before adding a dependency that overlaps one of these.
+
 ## Gotchas
 - packages/shared/openapi.yaml is generated from Zod. Don't hand-edit.
 - Emulator suites share ports and the demo-acme project: one at a time.
 ```
 
-It's short on purpose. The commands tell Claude how to check its work. The rules are the conventions Claude would break without being told. Nothing in the code says "never use floats for money," and plenty of example code online does. The gotchas are places where the repo misleads: `openapi.yaml` looks like a file you edit, but it isn't. Notice what's missing: no tour of the folders. Claude reads the repo itself.
+It's short on purpose. The commands tell Claude how to check its work. The rules are the conventions Claude would break without being told. Nothing in the code says "never use floats for money," and plenty of example code online does. The house libraries work the same way. Without them, Claude will happily write its own retry loop or cache, because so much example code does. Naming the libraries in `CLAUDE.md` heads that off most of the time, and Chapter 5 shows what it saves and how to enforce it. The gotchas are places where the repo misleads: `openapi.yaml` looks like a file you edit, but it isn't. Notice what's missing: no tour of the folders. Claude reads the repo itself.
 
 Claude reads every line of `CLAUDE.md` on every task, relevant or not, so keep only the lines that pass the two-question test. Anthropic's best-practices guide adds a warning about emphasis. Shouting rarely rescues a line Claude keeps missing. Usually the file is too long and the line is buried, or the line is really a rule with no exceptions, and that belongs in a hook.
 
@@ -74,7 +83,7 @@ Leave these out of `CLAUDE.md`:
 - **Anything that must happen every time.** `CLAUDE.md` is advisory, and Claude treats it as context, not configuration. To block an action no matter what, use a hook. Chapter 11 shows how.
 - **Secrets.** Never.
 
-The [memory docs](https://code.claude.com/docs/en/memory) suggest keeping each file under 200 lines. Acme's is under 25. When a line keeps getting ignored, `/doctor` can suggest cuts, and `/doctor prompt-audit` flags lines written for older models or pointing at files that no longer exist.
+The [memory docs](https://code.claude.com/docs/en/memory) suggest keeping each file under 200 lines. Acme's is about 30. When a line keeps getting ignored, `/doctor` can suggest cuts, and `/doctor prompt-audit` flags lines written for older models or pointing at files that no longer exist.
 
 ### Get a first draft, then put it where the team can see it
 
@@ -223,15 +232,10 @@ Commit the `.mcp.json` these commands write. The exact fields can vary by versio
   "mcpServers": {
     "firebase": {
       "command": "npx",
-      "args": [
-        "-y", "firebase-tools@latest", "mcp",
-        "--only", "firestore,auth,functions"
-      ]
+      "args": ["-y", "firebase-tools@latest", "mcp",
+        "--only", "firestore,auth,functions"]
     },
-    "playwright": {
-      "command": "npx",
-      "args": ["@playwright/mcp@latest"]
-    }
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
   }
 }
 ```
@@ -302,18 +306,13 @@ You can even re-inject the file after every compaction. A `SessionStart` hook wi
 ```json
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "compact",
-        "hooks": [
-          {
-            "type": "command",
-            "command":
-              "cat \"$CLAUDE_PROJECT_DIR\"/PROGRESS.md 2>/dev/null || true"
-          }
-        ]
-      }
-    ]
+    "SessionStart": [{
+      "matcher": "compact",
+      "hooks": [{
+        "type": "command",
+        "command": "cat \"$CLAUDE_PROJECT_DIR\"/PROGRESS.md 2>/dev/null || true"
+      }]
+    }]
   }
 }
 ```
