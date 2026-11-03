@@ -37,7 +37,7 @@ for ln in ["A Developer’s", "Playbook"]:
     d.text((136, ty), ln, font=f("InterDisplay-Bold.otf", 170), fill=ink)
     ty += 195
 sy = ty + 60
-for s in ["Modernize, integrate, test and ship", "features end to end with Claude Code"]:
+for s in ["From typing code to directing it"]:
     d.text((140, sy), s, font=f("Inter-Regular.otf", 62), fill=quiet)
     sy += 88
 

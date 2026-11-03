@@ -1,6 +1,6 @@
 # Coding with Claude: A Developer's Playbook
 
-*Modernize, integrate, test and ship features end to end with Claude Code.* Version 2.0, November 2026. 105 pages.
+*From typing code to directing it.* Version 2.0, November 2026. 105 pages.
 
 How to work with Claude Code on real software: the loop you're steering, the explore, plan, build, verify, commit workflow, the context Claude can't see on its own, checks it can run, and rules it can't bend. Then five playbooks (a feature as one slice, an API you don't own, an API contract you design, a legacy migration, a whole app in one long run) and how to take it to a team and CI. Every chapter ends with a checklist you can apply to your own repo. One running example, Acme Expenses, shows each step on a TypeScript, React and Firebase stack.
 
