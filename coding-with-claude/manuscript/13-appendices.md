@@ -160,7 +160,7 @@ Don't change anything.
 
 ### Review a branch in a fresh session
 
-Use it in a new session, never the one that wrote the code (Chapter 10).
+Use it in a new session, never the one that wrote the code (Chapter 11).
 
 ```text
 # Prompt
@@ -202,6 +202,19 @@ Use it before `/clear`, or when you stop for the day.
 Write docs/progress/bulk-approve.md for whoever continues this work.
 Include the goal, what is done and verified, what is in progress, the
 next three steps, decisions we made and why, and the commands to run.
+```
+
+### Start a whole-pie run from a brief
+
+Use it as the first turn of a long run, in a fresh worktree, after you've written the brief from Appendix E (Chapter 10). Set the `/goal` only after you've read the answer.
+
+```text
+# Prompt
+Read docs/briefs/finance-dashboard.md and every design it lists.
+Don't write code yet. Write docs/briefs/finance-dashboard.features.json
+with one entry per behavior, all "passes": false. Then give me your
+plan in ten lines and every assumption the brief doesn't settle.
+Stop there and wait for me.
 ```
 
 ## Appendix B. Templates
@@ -486,3 +499,55 @@ Run through this before you approve any pull request, whoever wrote it. Save a c
 - [ ] A named human approves and merges.
 
 Treat an unchecked box as a question, not a failure. Sometimes the answer is "this change doesn't need an end-to-end test," and that is fine if the reviewer agrees. What matters is that someone asked. When the same box keeps catching problems, move the check left: into `CLAUDE.md`, into the reviewer subagent, or into a hook.
+
+## Appendix E. Whole-Pie Brief Template
+
+Write one brief per long run, before the first prompt. Save it as `docs/briefs/<name>.md` on the run's branch, so the builder and the reviewer read the same file. Each section answers one of the questions Anthropic's best-practices guide asks before a run goes unattended (Chapter 10).
+
+```markdown
+# Brief: <short name>
+
+## End state
+What done looks like, concretely. Point at the oracle:
+"matches docs/designs/<name>/*.png" or "passes every case in
+tests/parity". List each screen, route or behavior in one line.
+
+## Validation
+The exact checks, as commands and comparisons:
+- npm run typecheck, lint, test, test:emu and test:e2e exit 0.
+- One Playwright spec per design; screenshot and list differences.
+- Totals or parity cases that must match the oracle exactly.
+
+## Scope limits
+Out: what this run must not build, even with time to spare.
+
+## Guardrails
+- Files and folders it must not edit (shared rules, locked tests).
+- Dependencies it must not add.
+- Invariants that must hold (integer cents, server-side checks).
+
+## Cap
+Stop after <N> turns. Hard limits: --max-turns and --max-budget-usd
+with -p, plus your account's spend limit.
+
+## Sign-off
+Never push, deploy or touch main. Finish with
+docs/briefs/<name>.report.md: what you built, what you assumed,
+what differs from the oracle. <Name> reviews and lands it as slices.
+```
+
+Then set the goal in one message. Write it as evidence Claude must show, because the evaluator reads only the conversation:
+
+```text
+/goal docs/briefs/<name>.md is built: every entry in
+docs/briefs/<name>.features.json is "passes": true, shown by
+printing the file; every Validation command exits 0 with output
+shown; no guardrail file changed; or stop after <N> turns
+```
+
+Use it in four steps:
+
+1. Write the brief yourself, or have Claude interview you and draft it. Ask a fresh session to list the questions it leaves open, and fix them.
+2. Start the run in its own worktree. Send the "Start a whole-pie run from a brief" recipe from Appendix A, and read the plan and assumptions before you go on.
+3. Set the goal, and keep the Stop hook from Chapter 7 in place as the deterministic check.
+4. Grade the result with a fresh reviewer and the oracle, then land it as slices with specs from Appendix C.

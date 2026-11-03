@@ -1,4 +1,4 @@
-# Chapter 10. Review and Safety
+# Chapter 11. Review and Safety
 
 *Claude can write a feature faster than you can read it. This chapter gives you a review process that keeps up and guardrails that make mistakes cheap. You get a separate reviewer, team permissions, hooks, a sandbox, defenses against injected instructions, and one firm rule about who merges.*
 
@@ -164,7 +164,7 @@ Where a rule lives decides who it applies to. Anthropic's best-practices guide s
 
 - **Just you.** `~/.claude/settings.json` covers all your projects, and `.claude/settings.local.json` covers you in this repo. Neither is shared.
 - **Everyone in the repo.** `.claude/settings.json` and the hooks in it apply to every teammate once you commit them. Its deny rules apply right away. Its allow rules wait for each person's trust dialog, and workspace trust also decides when its hooks start running on their machine.
-- **The whole organization.** Managed settings come from the admin console, device management or a `managed-settings.json` file. No personal or project file can override them, so a security team's policy belongs there (Chapter 11).
+- **The whole organization.** Managed settings come from the admin console, device management or a `managed-settings.json` file. No personal or project file can override them, so a security team's policy belongs there (Chapter 12).
 
 Whatever the scope, keep the enforced set small. Every hook and deny rule will sometimes fire when it shouldn't, and someone has to maintain each one. If you find yourself with dozens, most are probably preferences that Claude could weigh on its own.
 
@@ -243,7 +243,7 @@ CI is where injection gets dangerous, because nobody watches the run. The docs w
 - Keep the GitHub Action's default of responding only to users with write access. Widen `allowed_non_write_users` only with a reason.
 - Never give one job both untrusted text and a token that can push to a protected branch.
 
-Chapter 11 sets up the workflow itself.
+Chapter 12 sets up the workflow itself.
 
 ### Keep secrets out of reach
 
@@ -253,7 +253,7 @@ A secret in context is a secret in a transcript. Sessions are saved to disk unde
 2. Emulator values live in `apps/api/.secret.local`, which is git-ignored, read-denied and edit-blocked by the hook.
 3. The Firebase web config isn't secret. Don't waste a deny rule on it.
 4. CI keys live in GitHub secrets. For an org-wide shared secret, the docs recommend an API key over an OAuth token, which is tied to one person's subscription.
-5. Think before you list secret files in `.worktreeinclude` (Chapter 11), and keep secrets out of the sandbox where you can.
+5. Think before you list secret files in `.worktreeinclude` (Chapter 12), and keep secrets out of the sandbox where you can.
 
 If a key ever lands in a prompt, a log or a commit, rotate it with `firebase functions:secrets:set FX_API_KEY`. Deleting the line isn't enough.
 

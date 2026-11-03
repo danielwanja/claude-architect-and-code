@@ -13,7 +13,7 @@ On the next ticket she tried a different order. First she asked Claude to explai
 Anthropic's best-practices guide for Claude Code doesn't prescribe a fixed sequence. It asks for three things: tell Claude what it can't see, give it a check to run, and enforce the rules that can't have exceptions. This book's workflow is one way to do all three on a change that matters. It has five steps, and "verify" is one of them, because a step without a check isn't finished:
 
 1. **Explore.** Claude reads the code that the change touches and explains it. Nothing changes.
-2. **Plan.** Claude writes a plan in plan mode. You read it, edit it and approve it.
+2. **Plan.** Claude writes a plan, in plan mode or from a short written brief. You read it, edit it and approve it.
 3. **Code.** Claude builds the plan one step at a time.
 4. **Verify.** After each step, Claude runs the checks and shows the output.
 5. **Commit.** Claude writes the commits and opens a pull request. You read both.
@@ -42,6 +42,8 @@ Read the answer like a code review. Did Claude find where the conversion to USD 
 ## Plan in plan mode, and edit the plan before you approve it
 
 Plan mode lets Claude read files and run read-only commands, but it doesn't edit your source files. The docs describe it under "Plan before editing" on the [common workflows page](https://code.claude.com/docs/en/common-workflows). There are three ways in. Press `Shift+Tab` until the status bar shows plan mode. Start with `claude --permission-mode plan`, as you just did. Or prefix a single prompt with `/plan`, as in `/plan add the receipt rule`.
+
+Plan mode is one good way to plan, not the only one. A tight written brief or a spec file that Claude builds from works too, and for a long run it often works better, because it outlasts the conversation. This chapter uses plan mode; Chapter 10 shows when to reach for a brief instead.
 
 Ask for a plan that's specific enough to review:
 
@@ -198,7 +200,7 @@ paste the final npm run typecheck and npm run test:emu output.
 Note anything a reviewer should look at closely.
 ```
 
-Then read both the description and the diff. Claude writes a convincing summary of what it meant to do. Your job is to check what it actually did. Chapter 10 shows how to add a fresh-context review before a human looks.
+Then read both the description and the diff. Claude writes a convincing summary of what it meant to do. Your job is to check what it actually did. Chapter 11 shows how to add a fresh-context review before a human looks.
 
 ## Be specific: name the files, the limits, and the finish line
 

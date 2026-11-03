@@ -21,7 +21,7 @@ So the first step is to put the provider's contract in the repo:
 
 If the provider has no spec, ask Claude to draft a minimal one for just the operations you use, from the docs you saved. Then check every line against the docs yourself. A small, verified spec beats a large, guessed one.
 
-Claude can fetch docs pages with its web tool. Allow only the provider's docs domain, for example `WebFetch(domain:docs.rates.example)`, and treat fetched pages as untrusted input (Chapter 10). Save what you need into the repo, so every session sees the same contract.
+Claude can fetch docs pages with its web tool. Allow only the provider's docs domain, for example `WebFetch(domain:docs.rates.example)`, and treat fetched pages as untrusted input (Chapter 11). Save what you need into the repo, so every session sees the same contract.
 
 Here is the part of the provider's spec that Acme uses:
 
@@ -338,7 +338,7 @@ Now keep the key away from Claude. The key has no reason to be in the conversati
 }
 ```
 
-A `Read` deny also blocks edits to that path. It does not stop a script Claude runs from opening the file, so it's a guardrail, not a wall. The sandbox is the real boundary, and Chapter 10 covers it. The [permissions docs](https://code.claude.com/docs/en/permissions) explain the rule syntax.
+A `Read` deny also blocks edits to that path. It does not stop a script Claude runs from opening the file, so it's a guardrail, not a wall. The sandbox is the real boundary, and Chapter 11 covers it. The [permissions docs](https://code.claude.com/docs/en/permissions) explain the rule syntax.
 
 A few habits finish the job:
 
@@ -411,7 +411,7 @@ test.skipIf(!live)("rates provider still honors our contract", async () => {
 });
 ```
 
-Normal `npm test` runs skip it, so everyday tests never touch the network. Run it on a schedule in CI with `FX_CONTRACT=1` and the sandbox key from your CI secret store (Chapter 11). Zod drops unknown fields by default, so a new field still passes. A renamed, removed or retyped field fails, and the Zod error names it. That is the loud failure you want, before your users notice.
+Normal `npm test` runs skip it, so everyday tests never touch the network. Run it on a schedule in CI with `FX_CONTRACT=1` and the sandbox key from your CI secret store (Chapter 12). Zod drops unknown fields by default, so a new field still passes. A renamed, removed or retyped field fails, and the Zod error names it. That is the loud failure you want, before your users notice.
 
 ## Show the failure to the user, and make Claude prove every call
 

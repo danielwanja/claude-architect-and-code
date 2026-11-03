@@ -171,7 +171,7 @@ The rules file says "never edit legacy/", but CLAUDE.md and rules files are advi
 }
 ```
 
-A deny rule stops Claude's edit tools, not a shell command, so it's a guardrail, not a security boundary. Chapter 10 covers the sandbox, which is.
+A deny rule stops Claude's edit tools, not a shell command, so it's a guardrail, not a security boundary. Chapter 11 covers the sandbox, which is.
 
 Next, build the reference screen. Pick the simplest slice, the read-only expense list, and convert it with Claude in a normal, closely watched session. Review every file. Argue about naming. Get the loading, empty and error states right. When it passes its parity cases, it becomes the pattern that every later slice copies.
 

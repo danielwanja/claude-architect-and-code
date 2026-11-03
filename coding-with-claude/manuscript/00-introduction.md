@@ -10,7 +10,7 @@ You're a working developer. You're comfortable with TypeScript, React and Node. 
 
 You want playbooks you can try this week, not theory. So every chapter works on the same codebase, uses real commands and real configuration, and ends with exercises. If you only have an hour, read Chapter 1 and Chapter 2, then try the exercises. That alone will change how your next session goes.
 
-The book has three parts. Part I (Chapters 1 to 3) explains how Claude Code works: the agent loop, the core workflow, and context. Part II (Chapters 4 to 9) holds the playbooks: modernizing a legacy app, building on other people's APIs, building your own API, tests, shipping a whole feature slice, and changing a business rule everywhere it lives. Part III (Chapters 10 and 11) covers review, safety and rolling Claude Code out to a team. The appendices collect prompt recipes, templates, a slice spec and a pre-merge checklist. A glossary closes the book.
+The book has three parts. Part I (Chapters 1 to 3) explains how Claude Code works: the agent loop, the core workflow, and context. Part II (Chapters 4 to 10) holds the playbooks: modernizing a legacy app, building on other people's APIs, building your own API, tests, shipping a whole feature slice, changing a business rule everywhere it lives, and, at the other extreme, handing Claude a whole application or migration in one long run. Part III (Chapters 11 and 12) covers review, safety and rolling Claude Code out to a team. The appendices collect prompt recipes, templates, a slice spec, a pre-merge checklist and a whole-pie brief. A glossary closes the book.
 
 ## Meet Acme Expenses, the app you'll build on
 
@@ -31,7 +31,7 @@ The business rules are where things get interesting:
 
 All of these rules live in one place, `packages/shared/src/rules/`. The UI and the API import them. Nothing re-implements them. You'll see why that matters in almost every chapter.
 
-The full Acme Expenses code is open source at [github.com/danielwanja/acme-expenses](https://github.com/danielwanja/acme-expenses). It has one tagged commit per chapter (Chapters 1 to 3 share one), so you can check out the state a chapter starts from or ends on. This book's sources, build scripts and references, along with *The Principles*, live at [github.com/danielwanja/claude-architect-and-code](https://github.com/danielwanja/claude-architect-and-code).
+The full Acme Expenses code is open source at [github.com/danielwanja/acme-expenses](https://github.com/danielwanja/acme-expenses). It has one tagged commit per chapter (`ch01-03` is the starting app for Chapters 1 to 3, `ch02` adds Chapter 2's receipt rule, and Chapter 10, whose long run you do on your own branch, has none), so you can check out the state a chapter starts from or ends on. This book's sources, build scripts and references, along with *The Principles*, live at [github.com/danielwanja/claude-architect-and-code](https://github.com/danielwanja/claude-architect-and-code).
 
 Acme also has its own versioned REST API, served under `/api/v1/...`. Accounting partners use it to list approved expenses and mark them exported. And Acme has history: its original expense tool is an AngularJS 1.x single-page app with a PHP back end and a MySQL database. Chapter 4 migrates it, screen by screen.
 
@@ -102,7 +102,7 @@ You don't need a live Firebase project to follow along. The emulators cover the 
 
 ## How each chapter works
 
-Chapters 1 to 11 share one shape, so you always know where to look.
+Chapters 1 to 12 share one shape, so you always know where to look.
 
 1. An italic opener tells you what the chapter gives you.
 2. A short story shows a team hitting the problem. The stories are illustrative, not case studies.
@@ -136,7 +136,7 @@ In this book, a change is verified when all four of these are true:
 3. **The check fits the risk.** A shared rule change needs unit tests and `npm run test:emu`. A Security Rules change needs rules tests. A new screen needs an end-to-end test or a screenshot.
 4. **You read the diff.** Claude writes the code. A human owns the merge.
 
-The Acme `CLAUDE.md` bakes the first point into every session: run typecheck and the affected tests before saying a task is done. Chapter 7 shows how to make the checks strong enough to trust. Chapter 10 shows how to enforce them instead of asking nicely.
+The Acme `CLAUDE.md` bakes the first point into every session: run typecheck and the affected tests before saying a task is done. Chapter 7 shows how to make the checks strong enough to trust. Chapter 11 shows how to enforce them instead of asking nicely.
 
 ## Claude Code changes fast; trust the docs
 

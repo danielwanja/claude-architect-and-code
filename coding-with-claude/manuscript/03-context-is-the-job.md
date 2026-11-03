@@ -71,7 +71,7 @@ Leave these out of `CLAUDE.md`:
 - **Architecture and file layout.** Claude reads the repo itself, usually faster than you could explain it. Describe only what isn't in the code.
 - **Style the linter enforces.** `npm run lint` is a better teacher than a paragraph.
 - **Procedures you use sometimes.** "How to add an endpoint" belongs in a Skill, which loads only when needed.
-- **Anything that must happen every time.** `CLAUDE.md` is advisory, and Claude treats it as context, not configuration. To block an action no matter what, use a hook. Chapter 10 shows how.
+- **Anything that must happen every time.** `CLAUDE.md` is advisory, and Claude treats it as context, not configuration. To block an action no matter what, use a hook. Chapter 11 shows how.
 - **Secrets.** Never.
 
 The [memory docs](https://code.claude.com/docs/en/memory) suggest keeping each file under 200 lines. Acme's is under 25. When a line keeps getting ignored, `/doctor` can suggest cuts, and `/doctor prompt-audit` flags lines written for older models or pointing at files that no longer exist.
@@ -195,7 +195,7 @@ Use the test-runner subagent to run npm run test:emu and report
 what failed. Then fix only the first failure.
 ```
 
-Commit the file so the whole team gets it. Project subagents live in `.claude/agents/`, and personal ones in `~/.claude/agents/`. Create them by editing those folders directly, or ask Claude to write one for you. Chapter 10 adds a read-only reviewer subagent, which uses the same idea: a fresh context isn't biased toward code it just wrote. The [subagents docs](https://code.claude.com/docs/en/sub-agents) cover the other frontmatter fields.
+Commit the file so the whole team gets it. Project subagents live in `.claude/agents/`, and personal ones in `~/.claude/agents/`. Create them by editing those folders directly, or ask Claude to write one for you. Chapter 11 adds a read-only reviewer subagent, which uses the same idea: a fresh context isn't biased toward code it just wrote. The [subagents docs](https://code.claude.com/docs/en/sub-agents) cover the other frontmatter fields.
 
 One caution from the checkpointing docs: edits made by subagents usually aren't restored by `/rewind`. If a subagent edits files, use git to undo them.
 

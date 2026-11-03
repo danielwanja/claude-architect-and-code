@@ -8,6 +8,12 @@
 
 **Auto mode** — A permission mode in which a classifier model approves Claude's actions in the background instead of asking you. It reduces prompts but doesn't guarantee safety, so pair it with the sandbox.
 
+## B
+
+**Batch (`/batch`)** — A bundled command for one big mechanical change across a codebase. It splits the work into independent units, shows you the plan, then runs each unit in its own worktree and publishes each change separately.
+
+**Brief (whole-pie brief)** — A file written before a long run that says what Claude can't infer: the end state, how it's validated, what's out of scope, the guardrails, a cap and who signs off. Appendix E has a template.
+
 ## C
 
 **Characterization test** — A test that records what existing code does today, right or wrong. You write these before changing legacy code so you notice any behavior that shifts.
@@ -32,6 +38,10 @@
 
 **Escaped defect** — A bug found after a change was merged. Counting them, and tracing each to its pull request, tells you whether faster delivery is real.
 
+## G
+
+**Goal condition (`/goal`)** — A completion condition set with `/goal`. After each turn, a separate small model checks it against the conversation, and Claude keeps working until it's met. The evaluator reads only what Claude has shown, so write the condition as evidence.
+
 ## H
 
 **Headless mode** — Running Claude Code without the interactive interface, with `claude -p`. It suits scripts and CI, usually with `--bare`, narrow tool permissions and JSON output.
@@ -53,6 +63,8 @@
 ## O
 
 **OpenAPI** — A standard format for describing an HTTP API: its paths, inputs, outputs and errors. Acme generates its `openapi.yaml` from Zod schemas and commits it for partners.
+
+**Oracle** — Something outside Claude that can say whether the work is right: the old app in a migration, or the designs for a new app. A long run is only safe when it has one.
 
 ## P
 

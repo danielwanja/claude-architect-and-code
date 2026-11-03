@@ -1,4 +1,4 @@
-# Chapter 11. Scale It to the Team
+# Chapter 12. Scale It to the Team
 
 *One developer with a good setup is fast. A team with eight different setups is noisy. This chapter moves Acme's Claude Code configuration into the repo and runs Claude in CI, in parallel and on Google Cloud. Then it shows you how to measure whether any of it helps.*
 
@@ -26,7 +26,7 @@ Your Claude Code setup is part of the codebase. If it lives on one laptop, it he
 
 Settings combine in a fixed order, highest first: managed settings, then command-line `--settings`, then project local, then shared project, then user. List keys such as `permissions.allow` merge across files instead of replacing each other. Run `/status` and read the "Setting sources" line when a teammate's session behaves differently from yours.
 
-A change to `.claude/settings.json` changes what every teammate's Claude may do. Give it a reviewer who understands the permission rules from Chapter 10. The same goes for hook scripts, which run with full user access on every machine.
+A change to `.claude/settings.json` changes what every teammate's Claude may do. Give it a reviewer who understands the permission rules from Chapter 11. The same goes for hook scripts, which run with full user access on every machine.
 
 Larger organizations can go one level up. Managed settings arrive through a `managed-settings.json` file, device management, or the claude.ai admin console, and they win over everything else. Admins use keys such as `permissions.disableBypassPermissionsMode`, `allowManagedPermissionRulesOnly` and `availableModels` to set limits no project can loosen.
 
@@ -202,7 +202,7 @@ Don't switch a whole team on at once. Roll out in four steps, and let each step 
 
 1. **Pilot.** Two or three developers each ship one real slice with Claude Code over two weeks. Record the baseline first. Ask pilots to note every correction they had to give Claude twice; each one is a candidate `CLAUDE.md` line or hook.
 2. **Shared config.** Merge `CLAUDE.md`, `.claude/settings.json`, the Skills, the reviewer agent, `.mcp.json` and `REVIEW.md` through one pull request the whole team reviews. Turn on the sandbox. Add managed settings if your organization uses them.
-3. **Review norms.** Agree on the rules from Chapter 10. A fresh session or the reviewer subagent reviews every change. The Appendix D checklist is the bar. Specialists review their layer, and a human merges.
+3. **Review norms.** Agree on the rules from Chapter 11. A fresh session or the reviewer subagent reviews every change. The Appendix D checklist is the bar. Specialists review their layer, and a human merges.
 4. **Retro.** After a month, compare cycle time, rework and escaped defects against the baseline. Cut `CLAUDE.md` lines that don't change behavior. Turn repeated violations into hooks. Then widen the rollout, and repeat the retro every quarter.
 
 Expect the setup to age. Anthropic's article on harness design notes that every component of a harness encodes an assumption that goes stale as models improve. In each retro, try removing one rule or hook and see whether anything breaks. If nothing does, leave it out.

@@ -84,7 +84,7 @@ On top of modes, you can write allow, ask and deny rules in `.claude/settings.js
 }
 ```
 
-Deny rules win over allow rules, at every level. One warning: Bash and Read deny rules are not a security boundary. A script can still open a file a Read rule denies. The real boundary is the sandbox, which is off by default. Chapter 10 covers rules, hooks and the sandbox in depth.
+Deny rules win over allow rules, at every level. One warning: Bash and Read deny rules are not a security boundary. A script can still open a file a Read rule denies. The real boundary is the sandbox, which is off by default. Chapter 11 covers rules, hooks and the sandbox in depth.
 
 ## Give Claude a way to check its own work
 
@@ -118,7 +118,7 @@ The docs describe stronger gates for when a prompt isn't enough. From lightest t
 3. Add a Stop hook, a script that blocks Claude from finishing until a check passes.
 4. Have someone who didn't write the code review it. `/code-review` does this in a fresh subagent that never saw your conversation.
 
-Claude Code also ships a bundled `/verify` skill that builds the app, runs it, and observes the result. For UI work, a screenshot or a Playwright run is a check too. Chapter 7 makes your tests strong enough to trust, and Chapter 10 turns the gates into rules.
+Claude Code also ships a bundled `/verify` skill that builds the app, runs it, and observes the result. For UI work, a screenshot or a Playwright run is a check too. Chapter 7 makes your tests strong enough to trust, and Chapter 11 turns the gates into rules.
 
 ## Know where Claude shines and where it stalls
 

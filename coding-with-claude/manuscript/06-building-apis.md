@@ -415,7 +415,7 @@ Once you host it remotely over HTTP with OAuth, `/mcp` handles the sign-in and n
 }
 ```
 
-Three safety rules apply. First, authorize every hop: the MCP server forwards the manager's identity, and the API checks it. Never give the server a shared key that can see everyone's approvals. Second, keep approving out of the tool for now; a human clicks Approve. Third, remember that expense notes are written by employees. They flow into the agent's context, which makes them a prompt-injection path. The Claude Code docs warn that servers returning external content carry this risk. Chapter 10 covers the defenses. The [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) cover scopes, OAuth and output limits.
+Three safety rules apply. First, authorize every hop: the MCP server forwards the manager's identity, and the API checks it. Never give the server a shared key that can see everyone's approvals. Second, keep approving out of the tool for now; a human clicks Approve. Third, remember that expense notes are written by employees. They flow into the agent's context, which makes them a prompt-injection path. The Claude Code docs warn that servers returning external content carry this risk. Chapter 11 covers the defenses. The [Claude Code MCP docs](https://code.claude.com/docs/en/mcp) cover scopes, OAuth and output limits.
 
 ## Dos and don'ts
 

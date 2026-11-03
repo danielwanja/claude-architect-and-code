@@ -147,7 +147,7 @@ Register it in `.claude/settings.json`:
 
 To lock a test, add a line such as `src/rules/approval.test.ts` to `.claude/locked-tests.txt`. To unlock it, a human removes the line. Start the file with three lines that protect the lock itself: `.claude/locked-tests.txt`, `.claude/hooks/` and `.claude/settings`. Otherwise Claude could simply delete the line that blocks it.
 
-Both options guard Claude's edit tools. Neither stops a shell command that rewrites a file, because Edit rules don't cover subprocesses and Bash rules aren't a security boundary. The sandbox is that boundary, and Chapter 10 covers it. So keep a backstop that doesn't depend on Claude Code at all:
+Both options guard Claude's edit tools. Neither stops a shell command that rewrites a file, because Edit rules don't cover subprocesses and Bash rules aren't a security boundary. The sandbox is that boundary, and Chapter 11 covers it. So keep a backstop that doesn't depend on Claude Code at all:
 
 ```bash
 git diff --exit-code tdd/approval -- 'packages/shared/src/rules/*.test.ts'
@@ -372,7 +372,7 @@ Claude writes tests fast, and fast tests can be hollow. Learn the common smells,
 | Coverage theater | Every line runs; nothing is checked | Break the code and see if a test fails |
 | Quiet rewrite | An expected value changes in a code diff | Lock tests; read test diffs first |
 
-Then get a second opinion from a reviewer that didn't write the tests. The best-practices guide notes that a reviewer in a fresh context isn't swayed by the reasoning that produced the work. Run `/clear`, or open a new terminal, or use a reviewer subagent (Chapter 10).
+Then get a second opinion from a reviewer that didn't write the tests. The best-practices guide notes that a reviewer in a fresh context isn't swayed by the reasoning that produced the work. Run `/clear`, or open a new terminal, or use a reviewer subagent (Chapter 11).
 
 ```text
 # Prompt

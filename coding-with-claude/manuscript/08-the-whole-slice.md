@@ -271,7 +271,7 @@ Often the real problem is the plan, not the code. Maybe the spec said "skip" but
 
 When step 6 is green, run the whole suite once, from the top: `npm run typecheck`, `npm run lint`, `npm test`, `npm run test:emu` and `npm run test:e2e`. The layer checks proved each step. This run proves the steps still agree with each other.
 
-Then get a second opinion from a context that didn't write the code. Anthropic's best-practices guide recommends a writer/reviewer split, because a fresh session isn't biased toward code it just produced. Open a new session on the branch and run `/code-review main...bulk-approve`. Hand it the spec too, so it reviews against the acceptance criteria and not only against taste. Chapter 10 covers review checklists and reviewer subagents.
+Then get a second opinion from a context that didn't write the code. Anthropic's best-practices guide recommends a writer/reviewer split, because a fresh session isn't biased toward code it just produced. Open a new session on the branch and run `/code-review main...bulk-approve`. Hand it the spec too, so it reviews against the acceptance criteria and not only against taste. Chapter 11 covers review checklists and reviewer subagents.
 
 Now the commits. You committed after each step, so the history already reads in order. The [common workflows page](https://code.claude.com/docs/en/common-workflows) shows how to ask Claude to commit and open the PR.
 
@@ -335,6 +335,8 @@ paths:
 ```
 
 Route each layer's files to its specialist for review; most code hosts can do this by path. The slice owner merges only when every layer's reviewer has signed off. The [memory docs](https://code.claude.com/docs/en/memory) cover rules files and how they load.
+
+A small slice is one end of a spectrum. Chapter 10 covers the other end: handing Claude a whole application or a whole migration in one long run, then landing the result as slices like this one.
 
 ## Dos and don'ts
 
