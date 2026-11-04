@@ -6,7 +6,9 @@ That agent is Claude Code, in your terminal, your IDE, a desktop app or the brow
 
 ## Who this book is for
 
-You're a working developer, comfortable with TypeScript, React and Node. You've used an AI assistant a little, maybe for a regex or a quick function. But you've never set up Claude Code for real work: instructions it reads, permissions you trust, checks it can run, and reviews that keep up with it.
+You write software for a living, in whatever language your work needs. You may be new to Claude Code, or you may use it every day. Either way, you've likely met the moments this book is about: a confident "done" that wasn't, a rule Claude kept forgetting, a diff too big to review, a long run that wandered off.
+
+The fix is a handful of habits: instructions Claude reads, permissions you trust, checks it can run, and reviews that keep up with it. They work the same alone or on a team, and on a Rails, Django or Go codebase as much as a TypeScript one.
 
 You want playbooks you can try this week on your own code, not theory.
 
@@ -65,7 +67,7 @@ The `# Prompt` line is a label; you don't type it.
 
 ## Meet Acme Expenses, the app you'll practice on
 
-Acme Expenses is a small, fictional expense app, big enough to have real layers and real rules. Employees submit expenses, foreign currencies are converted to USD, managers approve, and Finance also approves anything over $2,500. It's a TypeScript monorepo with a React web app, an Express API on Cloud Functions for Firebase, and shared rules both sides import; its ancestor, an AngularJS and PHP app, is waiting to be migrated. The code is open source at [github.com/danielwanja/acme-expenses](https://github.com/danielwanja/acme-expenses). Its tags follow the chapters, so you can check out the state a chapter starts from or ends on. You don't need a live Firebase project: the emulators cover the dev loop.
+Acme Expenses is a small, fictional expense app, big enough to have real layers and real rules. Employees submit expenses, foreign currencies are converted to USD, managers approve, and Finance also approves anything over $2,500. It's a TypeScript monorepo with a React web app, an Express API on Cloud Functions for Firebase, and shared rules both sides import; its ancestor, an AngularJS and PHP app, is waiting to be migrated. The code is open source at [github.com/danielwanja/acme-expenses](https://github.com/danielwanja/acme-expenses). Its tags follow the chapters, so you can check out the state a chapter starts from or ends on. You don't need a live Firebase project: the emulators cover the dev loop. You don't need to know the stack either. The examples are short, and each one shows a move you can make in any language.
 
 ## Claude Code changes fast; trust the docs
 
