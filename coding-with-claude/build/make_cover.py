@@ -43,7 +43,7 @@ for s in ["From typing code to directing it"]:
 
 d.line([140, H - 330, W - 140, H - 330], fill=tile, width=3)
 d.text((140, H - 280), "Daniel Wanja", font=f("Inter-SemiBold.otf", 64), fill=ink)
-d.text((140, H - 190), "Nouvelles Solutions · November 2026", font=f("Inter-Regular.otf", 40), fill=quiet)
+d.text((140, H - 190), "Nouvelles Solutions · December 2026", font=f("Inter-Regular.otf", 40), fill=quiet)
 
 img.save(out, "JPEG", quality=92)
 print("wrote", out)
