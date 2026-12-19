@@ -92,6 +92,8 @@
 
 ## M
 
+**Managed Agents (Claude Managed Agents)** — Anthropic's hosted agent harness, in beta. You configure the agent and its tools; Anthropic runs the loop, the code sandbox and the session history.
+
 **Managed settings** — Configuration, also called managed policy, that administrators push to every machine or account in an organization at the strongest scope. Developers cannot change or override it, so it is where organization-wide rules belong.
 
 **MCP (Model Context Protocol)** — An open protocol, built on JSON-RPC, that standardizes how AI applications connect to external tools and data. A host application runs MCP clients that connect to MCP servers.
@@ -100,7 +102,7 @@
 
 **Model routing** — Sending each request to the smallest or fastest model that can handle it, escalating harder cases to more capable models.
 
-**Model tier** — One of the levels of Claude models that trade capability for speed and price: Haiku for fast, high-volume work, Sonnet for a balance of speed and intelligence, and Opus for deep, complex work. Pick the tier by testing it on your hardest common case, not by name.
+**Model tier** — One of the levels of Claude models that trade capability for speed and price: Haiku for fast, high-volume work, Sonnet for a balance of speed and intelligence, Opus for deep, complex work, and Fable above Opus for long, autonomous, demanding work. Pick the tier by testing it on your hardest common case, not by name.
 
 **Multi-agent system** — An architecture in which several model instances with separate contexts, roles, or tools collaborate, typically coordinated by an orchestrator.
 

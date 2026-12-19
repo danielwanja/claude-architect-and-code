@@ -21,7 +21,7 @@ Claude models come in tiers that trade capability for speed and price. Names and
 | Haiku | Fastest and lowest price; built for volume | Classification, extraction, routing, screening, small subagent tasks |
 | Sonnet | Balance of speed and intelligence | Everyday coding, analysis, content creation, agentic tool use |
 | Opus | Deep capability for complex work | Long-running coding agents, enterprise knowledge work, accuracy-critical analysis |
-| Top tier above Opus | Highest capability, slower | Hours-long agent sessions, deep multistep research, demanding reasoning |
+| Fable, the tier above Opus | Highest capability, slower; needs 30-day retention (Chapter 8) | Hours-long agent sessions, deep multistep research, demanding reasoning |
 
 ### Two honest ways to start
 
@@ -49,7 +49,7 @@ Finally, resist combining tiers by default. Anthropic's measurements found that 
 
 Effort is a setting that trades thoroughness for token efficiency within a single model. Anthropic's guidance says tuning effort is often a better lever than switching models.
 
-Effort shapes the whole response, including text, tool calls and reasoning. It is guidance, not a hard budget, so use an output cap when you need a firm ceiling. And changing it mid-conversation invalidates the prompt cache, so hold it steady within a session.
+Effort shapes the whole response, including text, tool calls and reasoning. It is guidance, not a hard budget, so use an output cap when you need a firm ceiling. Changing the request-level setting mid-conversation can invalidate the prompt cache, so hold it steady within a session. Current models also accept an effort change inside the conversation itself, as a per-message setting, which keeps the cache; use that when one step of a long session needs more or less thought.
 
 ### Thinking is adaptive, and you pay for it whether you see it or not
 
@@ -136,7 +136,7 @@ A cache hit needs an identical prefix. The order is tools, then system prompt, t
 
 Three more mechanics shape the design. The default cache lifetime is short and refreshes on each use, which suits steady traffic; a longer lifetime suits bursts with long gaps. A cache write costs more than an ordinary request, so caching a prompt that never repeats raises cost. And prompts below a minimum length are not cached, with no error. Zero cache reads in the usage report means nothing was reused.
 
-Within a session, hold the tool set, effort and thinking settings steady. Changing any of them invalidates part of the cache.
+Within a session, hold the tool set, effort and thinking settings steady. Changing any of them at the request level invalidates part of the cache; a per-message effort change is the exception.
 
 ### Build prompts from modules, ordered from most shared to least
 

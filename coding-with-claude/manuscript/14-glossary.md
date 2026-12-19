@@ -28,6 +28,10 @@
 
 **Checkpoint** — A snapshot taken at each prompt, restored with `/rewind`; it doesn't undo shell-only or remote changes.
 
+**Claude Approvals** — A pull request check that reports who still has to approve, from a policy in `.claude/approvals.yml`. It can let Claude approve where the policy allows. Part of Claude Ship.
+
+**Claude Ship** — Organization agents for GitHub pull requests on Team and Enterprise plans: Code Review, PR Steward and Claude Approvals.
+
 **`CLAUDE.md`** — Project instructions loaded into every session: commands, decisions, gotchas and house libraries.
 
 **`CLAUDE.local.md`** — Your personal, git-ignored companion to `CLAUDE.md`.
@@ -55,6 +59,8 @@
 **Explore subagent** — The built-in, read-only search subagent; it uses the main model.
 
 ## F
+
+**Fable** — The model tier above Opus, for long, autonomous work. Pick it with `/model fable`.
 
 **Fan-out** — A shell loop that runs `claude -p` once per item, such as per file.
 
@@ -98,8 +104,6 @@
 
 **OpenAPI** — A standard format for describing an HTTP API; Chapter 8's contract.
 
-**Oracle** — Something outside Claude that says whether the work is right, such as the old app.
-
 ## P
 
 **Parity suite** — Cases run against the old and new app that must agree.
@@ -114,19 +118,25 @@
 
 **Plugin** — Skills, subagents, hooks and MCP servers bundled to install as one unit.
 
+**PR Steward** — A Claude Ship agent that works on review comments, failing checks and merge conflicts on open pull requests. It doesn't approve or merge.
+
 **Progress file** — A short file a session writes so the next one can pick up the work.
 
 **Prompt injection** — Text Claude reads as data that tries to act as instructions.
 
 ## R
 
-**`REVIEW.md`** — Review-only rules at the repo root, read by the managed Code Review service from the base branch.
+**Reference** — Something outside Claude that shows what "right" looks like, such as the old app or the designs. A long run is graded against it.
+
+**`REVIEW.md`** — Review-only rules at the repo root, read by the managed Code Review service and by `/code-review` from the default branch, never from the change under review.
 
 **Reviewer subagent** — A subagent with read-only tools that checks a diff against a spec or checklist.
 
 ## S
 
 **Sandbox** — An operating-system boundary on Claude's shell commands; deny rules are only guardrails.
+
+**`/ship`** — Opens a pull request, reviews it with `/code-review`, then watches it and pushes fixes until it's ready. `/steward` starts the watch on an open pull request. You merge.
 
 **Skill** — A `SKILL.md` procedure Claude loads when relevant, or you run as a slash command.
 

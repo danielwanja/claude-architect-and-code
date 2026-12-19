@@ -74,6 +74,8 @@ Leave these out:
 
 If a line keeps getting missed, adding IMPORTANT won't save it: shorten the file, or make the rule a hook. The [memory docs](https://code.claude.com/docs/en/memory) suggest staying under 200 lines. `/doctor` suggests cuts, and `/doctor prompt-audit` flags stale or contradictory lines.
 
+Claude also keeps notes of its own. Auto memory saves what it learns, such as a build command or a correction you gave twice, to a `MEMORY.md` index on your machine, and loads the start of it each session. Those notes are hints, not orders: Claude Code no longer presents `MEMORY.md` as instructions to follow exactly. So a rule that must hold goes in `CLAUDE.md`, or in a hook. When a memory turns out to matter to everyone, move it into the committed `CLAUDE.md`, where the team can review it.
+
 ### Get a first draft, then put it where the team can see it
 
 `/init` writes a starter file from your codebase, or suggests improvements to an existing one. Expect to delete more than you add. Use it when you want a second opinion:

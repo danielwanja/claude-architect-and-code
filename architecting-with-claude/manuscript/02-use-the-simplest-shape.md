@@ -59,6 +59,12 @@ How an agent sees its tools matters as much as its main prompt. Anthropic calls 
 
 Frameworks make it easy to start, but their abstractions can hide prompts and responses and tempt teams into extra complexity. Anthropic's advice is to begin with the model's API directly and to understand any framework you adopt. Wrong assumptions about what happens under the hood are a common source of failure. Whatever you choose, you must be able to see every prompt, tool call and response in a trace. Without that, the feedback loop breaks.
 
+### Decide who runs the loop
+
+Once a design needs an agent, a second choice follows: build the loop or rent it. You can write the loop yourself on the Messages API, which gives the most control. You can run Claude Code's own loop inside your service through the Claude Agent SDK. Or you can use Claude Managed Agents, Anthropic's hosted harness, in beta: you configure an agent and its tools, and Anthropic runs the loop, the sandbox where it executes code, the session history, caching and compaction. It suits long-running and asynchronous work, and it also runs on Amazon Bedrock, Google Cloud and self-hosted.
+
+Weigh it like any build-or-buy decision. A hosted harness removes plumbing your team would otherwise own and keeps pace with new models, which matters because, as Anthropic's engineers put it, every harness encodes assumptions that go stale. In exchange, sessions are stateful records that persist until you delete them, so check the retention rules against Chapter 8 before you commit. Managed Agents is not eligible for zero data retention, except self-hosted under older ZDR terms. The visibility rule above still holds: whichever you pick, you must be able to trace every step.
+
 ## Climb the complexity ladder one rung at a time
 
 The central advice in Anthropic's guidance is to find the simplest solution possible and add complexity only when needed. Turn that into a ladder. Start on the bottom rung, and climb only when you can name the problem the next rung solves.

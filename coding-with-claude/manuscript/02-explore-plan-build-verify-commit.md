@@ -128,6 +128,10 @@ When the plan is ready, Claude Code asks whether to approve it and let auto mode
 
 Before you choose, press `Ctrl+G` to open the plan in your editor. Answer its questions, fix what you disagree with, then approve. `Shift+Tab` leaves plan mode without approving.
 
+Expect questions. Plan mode now asks you more often before it plans when what you want is unclear, and Claude decides on its own whether to send the Explore and Plan subagents ahead. Answer them; each one is a guess it didn't make.
+
+One trap in newer terminals: in fullscreen mode, `/plan` can open the plan in a sidebar instead, and then you stay in your current mode, so Claude may edit while it plans. When you need the read-only guarantee, start with `claude --permission-mode plan`, which always enters plan mode.
+
 For a long run, a written brief often beats plan mode, because it outlasts the conversation (Chapter 10).
 
 ### Let Claude interview you when the ask is fuzzy

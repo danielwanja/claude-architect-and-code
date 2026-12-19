@@ -52,11 +52,11 @@ Save one brief per run as `docs/briefs/<name>.md` on the run's branch, so builde
 
 ## End state
 <One line per screen, route or behavior that must exist.>
-Oracle: <designs, parity suite or reference implementation>.
+Reference: <designs, parity suite or reference implementation>.
 
 ## Validation
 - <typecheck>, <lint> and <test commands> exit 0, output shown.
-- <What must match the oracle exactly, and how it's compared.>
+- <What must match the reference exactly, and how it's compared.>
 
 ## Scope limits
 Out: <what this run must not build>.
@@ -68,7 +68,7 @@ Out: <what this run must not build>.
 ## Cap and sign-off
 Stop after <N> turns. Never push, deploy or touch main. Write
 <report file>: what you built, what you assumed, what differs from
-the oracle. <Name> reviews it and lands it as slices.
+the reference. <Name> reviews it and lands it as slices.
 ```
 
 Then set the goal as evidence, because its evaluator reads only the conversation:
@@ -84,4 +84,4 @@ Use it in four steps:
 1. Write the brief, then have a fresh session list the questions it leaves open.
 2. Start the run in its own worktree with the "Start a long run from a brief" recipe (Appendix B). Read its plan and assumptions.
 3. Set the goal and keep the `Stop` hook from Chapter 4. On `claude -p`, also cap turns or budget.
-4. Grade the result with a fresh reviewer and the oracle, then land it as slices, each with its own spec.
+4. Grade the result with a fresh reviewer and the reference, then land it as slices, each with its own spec.

@@ -44,7 +44,7 @@ Don't change any code. Plan a migration map with these sections:
    from read-only to riskiest.
 ```
 
-Approve, let Claude write `migration/map.md`, and read it yourself with the legacy code open. Anthropic's write-up on [running large code migrations](https://claude.com/blog/ai-code-migration) says to "front-load the human hours": an hour on the map saves days of debugging. Part of Acme's map after one review:
+Approve, let Claude write `migration/map.md`, and read it yourself with the legacy code open. Anthropic's write-up on [running large code migrations](https://claude.com/resources/articles/ai-code-migration) says to "front-load the human hours": an hour on the map saves days of debugging. Part of Acme's map after one review:
 
 ```markdown
 ## Slices
@@ -246,7 +246,7 @@ Then cut over in steps, with both apps running:
 4. **Switch.** Move everyone. Keep the old app read-only for disputes.
 5. **Retire.** Archive `legacy/` after a reporting cycle nobody needed it.
 
-The old app is the oracle until the end. Only it can settle "but it used to do this."
+The old app is the reference until the end. Only it can settle "but it used to do this."
 
 **In your repo:** before your next cutover, have Claude write a reconcile for one table, and agree that any NO blocks the switch.
 
