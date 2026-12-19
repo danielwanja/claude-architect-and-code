@@ -31,7 +31,7 @@
 | [Permissions](https://code.claude.com/docs/en/permissions) | Allow, ask and deny rules and their syntax | 4, 5, 7, 8, 9, Appendix C |
 | [Permission modes](https://code.claude.com/docs/en/permission-modes) | Auto, Manual, plan, acceptEdits and the other modes | 1, 2, 5, 10, Appendix E |
 | [CLI reference](https://code.claude.com/docs/en/cli-reference) | Command-line flags | 1, 2, 9, 10, 12 |
-| [Settings JSON schema](https://json.schemastore.org/claude-code-settings.json) | Editor validation for settings.json | Background |
+| [Settings JSON schema](https://www.schemastore.org/claude-code-settings.json) | Editor validation for settings.json | Background |
 
 ## Claude Code: extending it
 
@@ -78,7 +78,7 @@ Where the book paraphrases what Anthropic recommends or reports, these are the s
 | [How we contain Claude across products](https://www.anthropic.com/research/how-we-contain-claude) | Sandboxing, and risks from a cloned repo's own configuration | 11 |
 | [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode) | How the auto-mode classifier works and what it misses | 5, 11 |
 | [Beyond permission prompts: making Claude Code more secure and autonomous](https://www.anthropic.com/research/claude-code-sandboxing) | Fewer permission prompts with filesystem and network isolation | Background |
-| [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/blog/ai-code-migration) | How Anthropic runs large code migrations with Claude | 9, 10 |
+| [How Anthropic runs large-scale code migrations with Claude Code](https://claude.com/resources/articles/ai-code-migration) | How Anthropic runs large code migrations with Claude | 9, 10 |
 | [LG CNS customer story](https://claude.com/customers/lg-cns) | A modernization program with Claude Code | Background |
 | [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | Workflows vs. agents, and simple composable patterns | Background |
 | [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | Defining and measuring "good" | Background |
@@ -129,3 +129,29 @@ The official docs behind the Acme Expenses reference architecture and code.
 | [RTK Query](https://redux.js.org/toolkit/rtk-query/overview) | The Redux alternative | Background |
 | [Cloud Functions tips](https://firebase.google.com/docs/functions/tips) | Why in-memory state isn't shared between instances | 7 |
 | [Firestore quotas](https://firebase.google.com/docs/firestore/quotas) | Document size limits for the rates cache | Background |
+
+## Published since this edition
+
+**Added December 19, 2026.** These pages appeared or changed after the book was checked on November 3, 2026. The book doesn't cover them yet; they are the starting points for its next revision.
+
+| Reference | What it covers | Relevant to |
+| --- | --- | --- |
+| [Introducing Claude Ship](https://claude.com/resources/articles/introducing-claude-ship) | Agents that review, fix and approve pull requests (November 2026) | 11, 12 |
+| [Claude Ship](https://code.claude.com/docs/en/claude-ship) | Code Review, PR Steward and Claude Approvals for team pull requests | 11, 12 |
+| [/ship and /steward](https://code.claude.com/docs/en/ship-command) | Open a pull request, review it, and work on feedback and failing checks | 2, 6, 11 |
+| [/eval-builder](https://code.claude.com/docs/en/eval-builder) | Test `/code-review` on your past bugs and tune `REVIEW.md` from the results | 11, 12 |
+| [Local code review](https://code.claude.com/docs/en/code-review-local) | `/code-review` now hides nits and pre-existing bugs below `max` effort on the newest models; `--include-nits` shows them | 11 |
+| [Model configuration: work with Fable](https://code.claude.com/docs/en/model-config#work-with-fable) | Claude Fable 5.2 (November 2026), the tier above Opus, and how to prompt it | 1, 10 |
+| [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks) | Recurring tasks and `/loop` now run up to 30 days | 12, Appendix E |
+| [Set up Claude Code in a large codebase](https://code.claude.com/docs/en/large-codebases) | Nested CLAUDE.md files, sparse worktrees and per-package Skills in monorepos | 3, 12 |
+| [Prompt library](https://code.claude.com/docs/en/prompt-library) | Copy-paste prompts by task and role | Appendix B |
+| [Set up Claude Code for your organization](https://code.claude.com/docs/en/admin-setup) | Team setup, linked from the best-practices page | 12 |
+
+## Courses
+
+Free courses from [Anthropic Academy](https://anthropic.skilljar.com/) that pair well with this book:
+
+- **Claude Code 101** and **Claude Code in Action**: everyday use, then long sessions with steering, configuration, automation and verification (Chapters 1 to 5, 10)
+- **Introduction to subagents** and **Introduction to agent skills** (Chapters 3, 11, 12)
+- **Introduction to Model Context Protocol** and **Model Context Protocol: Advanced Topics** (Chapters 3, 8)
+- **AI Fluency for Builders** (Introduction, Part 3)

@@ -14,7 +14,7 @@ Checked against the Claude Code docs at code.claude.com on November 3, 2026. Whe
 | MCP output | Warning at 10,000 tokens; cap at 25,000 (`MAX_MCP_OUTPUT_TOKENS`) | MCP |
 | `/goal` | Condition up to 4,000 characters; an active goal is restored on resume, with its counters reset | Goal |
 | `/batch` | Splits a change into 5 to 30 units, each in its own worktree | Commands |
-| `/loop` | Minimum interval 1 minute; a recurring loop expires after 7 days | Scheduled tasks |
+| `/loop` | Minimum interval 1 minute; a recurring loop expires after 30 days (7 days before late November 2026) | Scheduled tasks |
 | Cloud scheduled tasks | Research preview; minimum interval 1 hour; needs a claude.ai login | Routines |
 | Prompt cache | About 1 hour on a subscription; 5 minutes on an API key, cloud provider or usage credits, and for subagents | Best practices |
 | Idle compaction | On the 1-hour cache, an idle session past about 200K tokens is compacted shortly before the cache expires | Best practices |

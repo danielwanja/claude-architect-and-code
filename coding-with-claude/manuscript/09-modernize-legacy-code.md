@@ -44,7 +44,7 @@ Don't change any code. Plan a migration map with these sections:
    from read-only to riskiest.
 ```
 
-Approve, let Claude write `migration/map.md`, and read it yourself with the legacy code open. Anthropic's write-up on [running large code migrations](https://claude.com/blog/ai-code-migration) says to "front-load the human hours": an hour on the map saves days of debugging. Part of Acme's map after one review:
+Approve, let Claude write `migration/map.md`, and read it yourself with the legacy code open. Anthropic's write-up on [running large code migrations](https://claude.com/resources/articles/ai-code-migration) says to "front-load the human hours": an hour on the map saves days of debugging. Part of Acme's map after one review:
 
 ```markdown
 ## Slices
