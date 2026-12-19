@@ -172,7 +172,7 @@ The sandbox is an operating-system boundary around Claude's shell commands and t
 - **`failIfUnavailable`** makes Claude Code exit at startup instead of quietly running commands unsandboxed. On native Windows it won't start at all, so commit it only if your team uses macOS, Linux or WSL2.
 - **`allowUnsandboxedCommands: false`** is strict mode (the Overrides tab in `/sandbox`). By default Claude can ask to retry a blocked command outside the sandbox; strict mode removes that door.
 
-Sandboxed writes stay in the project, a temp directory and added directories, and the network allowlist starts empty. Reads are open across most of the machine, credential files included. That's why the sandbox picks up your `Read` and `Edit` deny rules and your `WebFetch(domain:…)` rules. For anything security-related, you want both.
+Sandboxed writes stay in the project, a temp directory and added directories, and the network allowlist starts empty. Reads are open across most of the machine. Current versions hide common credential locations, such as saved SSH and cloud logins, but other credential files and exported secrets stay readable. That's why the sandbox picks up your `Read` and `Edit` deny rules and your `WebFetch(domain:…)` rules. For anything security-related, you want both.
 
 The file tools, hooks and MCP servers run outside the sandbox, so your permission rules still matter. Auto mode belongs inside a sandbox, not instead of one. Run your suites once with the sandbox on before you commit it; emulators and other local servers may need a setting (see the [sandboxing docs](https://code.claude.com/docs/en/sandboxing)). To see the wall work, run this with the sandbox off, then on (Acme's file holds only emulator values):
 

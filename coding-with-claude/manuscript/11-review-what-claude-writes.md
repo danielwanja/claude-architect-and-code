@@ -2,7 +2,7 @@
 
 *Claude can write a feature faster than you can read it. This chapter gives you a review process that keeps up: a reviewer that didn't write the code, the rules and spec it checks against, the mistakes AI diffs actually contain, and one firm rule about who merges.*
 
-**You'll set up:** a `REVIEW.md`, a read-only reviewer subagent or Skill, and branch protection that keeps a human on every merge.
+**You'll set up:** a `REVIEW.md`, a read-only reviewer subagent or Skill, a first `/ship`, and branch protection that keeps a human on every merge.
 
 A university's admissions systems team had used Claude Code for a few months. Then a Friday pull request arrived: a refactor of the applicant search screen. Green checks, a tidy description, clean commits. The reviewer saw code that looked like the team's own and approved it.
 
@@ -18,22 +18,24 @@ You have three easy ways to get a fresh reviewer:
 
 1. **A second session.** Open another terminal on the same branch, or run `/clear`. The reviewer sees the diff, not the reasoning that produced it.
 2. **A reviewer subagent.** A file in `.claude/agents/` defines a reviewer with its own context and no edit tools. Only its summary comes back to your session. Appendix C has a starter; Acme's `acme-reviewer` is in the repo.
-3. **The bundled review commands.** `/code-review` hunts for bugs in a background subagent with its own context. It reads `CLAUDE.md`, works on any plan and uses your session's usage. `/security-review` makes one security pass over the branch and needs an `origin` remote.
+3. **The bundled review commands.** `/code-review` hunts for bugs in a background subagent with its own context. It reads `CLAUDE.md` and your `REVIEW.md`, works on any plan and uses your session's usage. `/security-review` makes one security pass over the branch and needs an `origin` remote.
 
 ```text
 /code-review                    # current branch + uncommitted changes
 /code-review main...my-feature  # one branch against main
 /code-review 1234               # a pull request by number
 /code-review --fix              # apply the findings
+/code-review high               # choose the effort level
 /security-review
 ```
 
-`--comment` posts the findings to the pull request. Pick the option by where you want the review to run:
+`--comment` posts the findings to the pull request. On the newest models, below `max` effort, `/code-review` leaves out nits and bugs that were already there before your change, so you see what this branch broke. Add `--include-nits` or `--include-pre-existing` when you want those too. A finding about security or a `REVIEW.md` rule always shows, labeled as such. The review remembers the last effort level you typed. Pick the option by where you want the review to run:
 
 | Option | Trigger | Runs where | Who can use it |
 | --- | --- | --- | --- |
 | `/code-review` | You | Your session | Any plan |
 | Code Review (managed) | PR activity or `@claude review` | Anthropic | Team and Enterprise on GitHub |
+| `/ship` | You, when the change is done | Your session, then a watch on the PR | Any plan, with a code host sign-in |
 | Ultrareview | `/code-review ultra` | Cloud sandbox | claude.ai login |
 | Your own CI | Pipeline events | Your runners | Anyone with an API key or token |
 | Reviewer subagent or Skill | You or Claude | Anywhere | Anyone |
@@ -48,7 +50,7 @@ The [local code review docs](https://code.claude.com/docs/en/code-review-local) 
 
 Start with the rules. A `REVIEW.md` at the repo root holds review-only rules.
 
-The managed Code Review service reads it from the base branch, not the pull request. So a change can't rewrite the rules it's judged by. `/code-review` doesn't read it, so point your own reviewer at it too:
+Both the managed Code Review service and `/code-review` read it from the default branch, not from your change. So a change can't rewrite the rules it's judged by. A reviewer subagent doesn't read it on its own, so point yours at it too:
 
 ```markdown
 ## Always check
@@ -80,7 +82,13 @@ Don't drop "skip style". A reviewer told to find problems will always find somet
 
 Make the reviewer read-only for real. A subagent with `tools: Read, Grep, Glob` can't edit anything, and Claude Code enforces that limit; it isn't a request in a prompt.
 
-**In your repo:** write a `REVIEW.md` with three "Always check" lines from your last review, and commit a read-only reviewer from Appendix C.
+### Test the reviewer on bugs you already shipped
+
+A `REVIEW.md` is a guess about what your reviewer misses. `/eval-builder` turns it into a measurement. It finds pull requests in your history that introduced a bug you later fixed, runs `/code-review` on each one as it was when it merged, and shows which bugs the review would have caught. Then it helps you write `REVIEW.md` lines for the ones it missed, and re-runs the set to see whether they helped. It's in beta on paid Claude plans; the [eval-builder docs](https://code.claude.com/docs/en/eval-builder) have the steps.
+
+It's Chapter 4's idea applied to review: give the reviewer a check it has to pass, built from your own escaped bugs.
+
+**In your repo:** write a `REVIEW.md` with three "Always check" lines from your last review, and commit a read-only reviewer from Appendix C. If you can, run `/eval-builder` once and keep the lines that catch a real past bug.
 
 ## Read AI diffs for the mistakes AI makes
 
@@ -158,9 +166,25 @@ That prompt helps, but it's still a request. The deny rules and the server's che
 
 **In your repo:** list the outside text your sessions and CI jobs read, and remove deploy and push rights from each one.
 
+## Let Claude carry the pull request to ready
+
+After review comes the slow part: a failing check, a merge conflict, three comments to answer. `/ship` hands that to Claude. Type it when the change is finished. It commits and pushes if needed, opens the pull request, runs `/code-review`, then starts a *watch*: it works on the findings, failing checks, conflicts and reviewers' comments, and pushes fixes until the pull request is ready. `/steward` starts the same watch on a pull request that's already open, without the review. Both run in your session, under your name and your sign-ins, and the [/ship docs](https://code.claude.com/docs/en/ship-command) cover GitHub, GitLab, Bitbucket and Azure DevOps.
+
+Three things to know before you use it:
+
+- **It never merges for you on purpose.** During a watch, Claude Code blocks Claude's own commands that merge, approve, turn on auto-merge or force-push. But the watch uses your credentials, so if branch rules let *you* merge alone, or auto-merge is on, a resolved thread can still lead to a merge. Branch protection is what holds.
+- **Your rules shape it.** A deny rule on `git push` (Chapter 5) means `/ship` leaves the push to you and no watch starts. An ask rule makes the watch wait for your answer.
+- **Comments become instructions.** Claude acts on comments from reviewers it trusts, so add only people and bots you trust. The repository can hold watch instructions, such as which checks matter, in `.claude/skills/steward/SKILL.md`.
+
+For a whole team on GitHub, Claude Ship runs the same jobs as organization agents, billed to the organization: Code Review on every pull request, PR Steward to work on feedback and failing checks in a cloud session, and Claude Approvals, which checks each pull request against an approval policy in `.claude/approvals.yml`. Chapter 12 shows where they fit in a rollout.
+
+**In your repo:** on your next finished branch, run `/ship` and watch what it does with the first failing check or comment.
+
 ## A human owns every merge
 
-Claude can write the code, run the tests, review the diff and open the pull request. It shouldn't merge. The managed review service never approves or blocks a pull request, and that design is worth copying. Protect `main` so a person must approve, and make that person accountable for what ships.
+Claude can write the code, run the tests, review the diff and open the pull request. It shouldn't merge. The managed review service never approves or blocks a pull request on its own, and that design is worth copying. Protect `main` so a person must approve, and make that person accountable for what ships.
+
+Claude Approvals can let Claude approve some changes, such as test fixtures once Code Review passes. If you use it, keep `claude: comments` (Claude comments but doesn't approve) on every path that touches access control, money or auth, and require a human seat there. Start the policy in observe mode, so you see what it would decide before it decides anything.
 
 That accountability is only fair if the change is reviewable. Keep each change to one outcome a reviewer can read in under an hour (Chapter 6). Then read in this order:
 
@@ -179,6 +203,7 @@ Specialists review their own layer: access rules, auth middleware and money math
 - [ ] Read test changes first; treat any changed expected value as a behavior change.
 - [ ] Check for files outside scope, invented APIs, swallowed errors, duplicated logic and new dependencies.
 - [ ] Check that access checks are no looser than before.
+- [ ] Let `/ship` or `/steward` work on checks and comments until the pull request is ready, if you use them.
 - [ ] Have a named human approve and merge; branch protection has the last word.
 
 ## Try it

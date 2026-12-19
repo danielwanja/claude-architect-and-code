@@ -74,6 +74,8 @@ Effort is the main control for how hard Claude thinks; wording like "think hard"
 
 Drop to Sonnet or Haiku for narrow, cheap work. The usual case is a simple custom subagent: set `model: haiku` in its file (Chapter 3 shows one). The built-in Explore subagent follows your main model, so this works only for subagents you define. If you pay through the API or a cloud provider, watch `/usage` and use Sonnet for routine work.
 
+Above Opus sits the Fable tier, the most capable models in Claude Code. No plan uses one by default; run `/model fable` to pick it. It pays off on work bigger than one sitting: a root-cause hunt, an outage, a whole-app run (Chapter 10). The docs suggest prompting it differently: describe the outcome rather than the steps, and skip reminders to test or double-check, because it verifies its own work with less prompting. A reminder is not a check, though. Give Fable the same tests, hooks and `/goal` conditions this book gives any model. On some plans Fable bills to usage credits rather than your included usage, and `/model` says so.
+
 Choose the model at the start of a task. Switching mid-task invalidates the prompt cache, so the next request pays full price for the whole conversation.
 
 Run `/model` to see the options on your plan ([model configuration](https://code.claude.com/docs/en/model-config) has the details). Then leave the defaults alone until a task costs more than it should. When it does, `/usage` shows where it went.

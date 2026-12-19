@@ -94,6 +94,8 @@ Manual mode stalls at the first approval. Auto mode skips routine prompts, and a
 
 Auto mode allows pushes by default, so keep a deny or ask rule on `git push`. If the classifier keeps stopping routine steps, describe your trusted setup to auto mode (Chapter 5).
 
+Consider the top tier for this run. A whole-app run is the kind of work the Fable models are built for: long, autonomous, and mostly spent investigating and verifying. Start it with `claude --model fable`. Hand it the brief's outcome, not a list of steps, and keep the verifier: Fable needs fewer reminders to check its work, but the oracle is what tells you it's right.
+
 ### Step 3. Watch the first minute
 
 No configuration replaces it, says Anthropic's guide. Use it when the run is about to start:

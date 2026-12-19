@@ -22,6 +22,8 @@ A setup that lives on one laptop helps one person. Put the shared parts in the r
 | `.claude/hooks/*.sh` | Commit | Hook scripts |
 | `.mcp.json` | Commit | Project MCP servers |
 | `REVIEW.md` | Commit | Review-only rules |
+| `.claude/approvals.yml` | Commit | Claude Approvals policy, if you use it |
+| `.claude/skills/steward/SKILL.md` | Commit | Instructions for `/ship` watches and PR Steward |
 | `CLAUDE.local.md` | Ignore | Personal notes |
 | `.claude/settings.local.json` | Ignore | Personal rules and approvals |
 
@@ -131,6 +133,20 @@ Unattended runs still need a check, narrow tools, a turn cap and a human sign-of
 
 **In your repo:** add one read-only `claude --bare -p` check to CI with `dontAsk` and `--max-turns`, and fail the job when `structured_output` is missing.
 
+### Or let Claude Ship run the pull request agents
+
+If your team is on a Team or Enterprise plan and uses GitHub, [Claude Ship](https://code.claude.com/docs/en/claude-ship) gives you three managed agents instead of workflows you maintain:
+
+| Agent | What it does | Status |
+| --- | --- | --- |
+| Code Review | Reviews every pull request against `CLAUDE.md` and `REVIEW.md`, and posts inline findings | Generally available |
+| PR Steward | Works on review comments, failing checks and merge conflicts in a cloud session, and pushes fixes | Public beta |
+| Claude Approvals | A check that reports who still has to approve, from a policy in `.claude/approvals.yml`, and can let Claude approve where the policy allows | Public beta |
+
+They bill to the organization's usage credits, not to each developer's plan, and they aren't available with zero data retention or the HIPAA configuration. PR Steward is designed never to approve or merge, so branch protection still decides what merges.
+
+Turn them on in the same order as the rest of this chapter. Code Review first. PR Steward next, with the team's watch instructions committed in `.claude/skills/steward/SKILL.md`. Claude Approvals last, in observe mode for a few weeks, so the team sees what the policy would decide before it decides anything (Chapter 11). Developers who aren't on Claude Ship get the same loop from their own session with `/ship`.
+
 ## Run parallel work in worktrees
 
 Two sessions editing one checkout make a mess neither can see. A git worktree gives each session its own checkout of the same repo, on its own branch:
@@ -200,9 +216,9 @@ Pull request size is an early signal: if a typical one can't be reviewed in unde
 Don't switch a whole team on at once:
 
 1. **Pilot.** Two or three developers each ship one real slice with Claude Code. Each notes every correction they gave Claude twice: a candidate `CLAUDE.md` line or hook.
-2. **Shared config.** Merge `CLAUDE.md`, settings, Skills, the reviewer, `.mcp.json` and `REVIEW.md` in one pull request the whole team reviews. Turn on the sandbox.
+2. **Shared config.** Merge `CLAUDE.md`, settings, Skills, the reviewer, `.mcp.json` and `REVIEW.md` in one pull request the whole team reviews. Turn on the sandbox. Run `/eval-builder` once on your history, so `REVIEW.md` starts from bugs you really shipped (Chapter 11).
 3. **Review norms.** Agree on Chapter 11's rules. A fresh reviewer sees every change, Appendix A is the bar, specialists review their layer, and a human merges.
-4. **Retro.** After a month, compare the three numbers with the baseline. Cut `CLAUDE.md` lines that don't change behavior, and turn repeated violations into hooks. Then widen the rollout, and repeat each quarter.
+4. **Retro.** After a month, compare the three numbers with the baseline. Cut `CLAUDE.md` lines that don't change behavior, and turn repeated violations into hooks. Then widen the rollout, and repeat each quarter. A monorepo needs a little more scoping; the [large codebase guide](https://code.claude.com/docs/en/large-codebases) covers nested `CLAUDE.md` files, sparse worktrees and per-package Skills.
 
 Use it when a pull request touches `.claude/`, `.mcp.json` or `CLAUDE.md`:
 
@@ -235,7 +251,7 @@ hook we could remove as a trial. Don't edit any file yet.
 - [ ] Review changes to Claude Code config like production code; hooks run with full user access.
 - [ ] In CI, use `claude -p --bare` (with an API key or provider credentials), pass context explicitly, pre-approve narrowly, use `dontAsk`, and cap turns.
 - [ ] Never give one job both untrusted input and a token that can push.
-- [ ] Protect `main` with a branch rule that scheduled tasks can't bypass.
+- [ ] Protect `main` with a branch rule that scheduled tasks, `/ship` watches and PR Steward can't bypass.
 - [ ] Check `/usage` when a task costs more than it should.
 - [ ] Measure cycle time, review rework and escaped defects, not lines of code.
 

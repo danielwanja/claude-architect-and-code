@@ -181,7 +181,7 @@ These are the longer essays behind the book's core ideas. The most-cited is "Bui
 
 ## Published since this edition
 
-**Added December 19, 2026.** These appeared after the book was checked on October 31, 2026, or weren't cited then. The book doesn't cover them yet.
+**Added December 19, 2026.** These appeared after the book was checked on October 31, 2026, or weren't cited then. The December 2026 revision of the manuscript draws on them; the Relevant to column shows where.
 
 |  Reference | What it covers | Relevant to |
 |  --- | --- | --- |

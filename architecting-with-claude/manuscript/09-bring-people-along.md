@@ -147,7 +147,7 @@ A single walkthrough does not transfer operational skill. The receiving team sho
 
 ### Plan model upgrades before the notice arrives
 
-Models have a lifecycle of their own. Anthropic describes four states: active, legacy, deprecated and retired. A deprecated model still works but has a replacement and a retirement date; a retired model no longer answers. Anthropic gives at least 60 days' notice before retiring a publicly released model. Partner cloud platforms set their own schedules, so track the one you actually deploy on.
+Models have a lifecycle of their own. Anthropic describes four states: active, legacy, deprecated and retired. A deprecated model still works but has a replacement and a retirement date; a retired model no longer answers. Anthropic gives at least 60 days' notice before retiring a publicly released model. Partner cloud platforms set their own schedules, so track the one you actually deploy on. The cadence is real: Claude Sonnet 4.5 was announced for retirement on September 30, 2026 and stopped answering on the Claude API on November 30, and Claude Opus 4.5, announced November 23, retires on January 22, 2027.
 
 Sixty days is enough for a planned migration and tight for an unplanned one. So evaluate each new model when it is released, not when the old one is deprecated. A migration is more than swapping a model name. Find every service that uses the old model, run the suites on the replacement and check for removed settings. Then compare cost and speed, and roll out in stages. One lending platform found a third service its records had missed, and its existing tests let all three move weeks early.
 

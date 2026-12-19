@@ -34,7 +34,7 @@ The shape of the breakdown points to the lever. In a contract-review agent, seve
 
 Count tokens before you send, and recount after a model migration. Anthropic notes that newer models use a newer tokenizer, which can produce more tokens for the same text. A budget built on the old count will quietly be wrong.
 
-Tag every call with its task, step, tenant and feature, so cost per task and per owner fall out of your telemetry. The platform's usage and cost reports remain the authoritative bill. Reconcile the two weekly. A gap usually means untagged calls, such as retries or background jobs, which are the calls nobody is watching.
+Tag every call with its task, step, tenant and feature, so cost per task and per owner fall out of your telemetry. The platform's usage and cost reports remain the authoritative bill. Use the Usage and Cost Analytics API for them, which groups usage by model, workspace, API key, user and, on Enterprise, project or cost tag; the older Usage and Cost API is now marked legacy. Reconcile the two weekly. A gap usually means untagged calls, such as retries or background jobs, which are the calls nobody is watching.
 
 ## Match the lever to the term it attacks
 
@@ -69,7 +69,7 @@ Write each decision down with its evidence. Record the requirement, the alternat
 
 Traditional monitoring assumes failures are loud. Systems built on language models also fail quietly. A request can succeed at every layer, return a success code, and still deliver a wrong answer built from a stale document. The same input can take a different path next time. Anthropic's research team reported that it could not see why its agents missed obvious information until it added full production tracing.
 
-A **trace** is the record of one request's journey through your system. A **span** is one step inside it, such as a model call, a retrieval query or a tool use. OpenTelemetry is the vendor-neutral standard for both, and Anthropic supports it at several layers of its platform. The design rule is one trace per user request, with a child span for every stage. Never let a hop start a fresh trace. Carry the trace context across queues, workers, subagents and MCP servers (Model Context Protocol, the standard way to connect tools and data to Claude).
+A **trace** is the record of one request's journey through your system. A **span** is one step inside it, such as a model call, a retrieval query or a tool use. OpenTelemetry is the vendor-neutral standard for both, and Anthropic supports it at several layers of its platform. Its server-side API tracing is now out of beta, and it emits spans for more than model calls: the requests it sends to your MCP servers, the requests inside a message batch, and compaction in managed agent sessions. The design rule is one trace per user request, with a child span for every stage. Never let a hop start a fresh trace. Carry the trace context across queues, workers, subagents and MCP servers (Model Context Protocol, the standard way to connect tools and data to Claude).
 
 Each span should carry what you will need when something goes wrong: model, token counts and stop reason on model calls; tool, outcome and duration on tool calls. Retrieval spans deserve emphasis. With the index version and chunk IDs on every answer, you can tell a retrieval regression from a model regression.
 

@@ -1,6 +1,6 @@
 # Appendix B. Prompt Recipes
 
-Each recipe is a starting point. Replace the placeholders in angle brackets with your own files, commands and finish line. Most work best in plan mode (Chapter 2). The phases match Appendix A, and the chapter named with each recipe shows it on Acme Expenses.
+Each recipe is a starting point. Replace the placeholders in angle brackets with your own files, commands and finish line. Most work best in plan mode (Chapter 2). The phases match Appendix A, and the chapter named with each recipe shows it on Acme Expenses. For more, the official [prompt library](https://code.claude.com/docs/en/prompt-library) collects copy-paste prompts by task and role; these recipes are the ones this book's process leans on.
 
 ## Understand
 

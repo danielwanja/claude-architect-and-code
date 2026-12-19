@@ -104,6 +104,8 @@ When deciding, start from the bottom row and stop at the first yes. Is the count
 
 A freight forwarder shows the pieces together. Its planning agent books shipments with three carriers, each running its own booking agent that may take hours to confirm. An agent-to-agent protocol fits that hop, with each booking tracked as a task. Internally, the same planner uses an MCP server for its rate database and a direct tool for currency conversion.
 
+Not every slow counterpart needs an agent protocol. When the other side is an ordinary tool that takes minutes, such as a report export or a long query, the Messages API's async tools let the application answer the call at once with a "running" status. Claude keeps working on other steps, or waits, and the real result arrives later in the same conversation. That keeps a slow tool from holding the whole request open, without turning a simple lookup into a negotiation between agents.
+
 ### Use all three MCP primitives
 
 Many designs flatten MCP into "a way to expose tools". The specification defines three server primitives, each controlled by someone different. Tools are invoked by the model. Resources are context the application attaches, such as a policy document or schema. Prompts are templates the user chooses, such as a "summarize this incident" command. Keeping reference material and user-triggered workflows out of the tool list keeps that list short and the model's choices clear.

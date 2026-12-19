@@ -65,6 +65,7 @@ The italic tag names the source: *see*, *check*, *enforce*, *default*, *steer*, 
 - [ ] Check that access checks are no looser than before. *(book)*
 - [ ] Check the PR description against the diff, not only the commits. *(book)*
 - [ ] Make sure no secret appears in code, tests, fixtures, logs or prompts. *(enforce)*
+- [ ] Let `/ship` or `/steward` work on checks and comments until the pull request is ready, if you use them. *(docs)*
 - [ ] Have a named human approve and merge; branch protection has the last word. *(enforce)*
 
 ## Before a run goes unattended
@@ -84,7 +85,7 @@ The italic tag names the source: *see*, *check*, *enforce*, *default*, *steer*, 
 - [ ] In CI, use `claude -p --bare` (with an API key or provider credentials), pass context explicitly, pre-approve narrowly, use `dontAsk`, and cap turns. *(run)*
 - [ ] Never give one job both untrusted input and a token that can push. *(book)*
 - [ ] Put organization-wide policy in managed settings. *(enforce)*
-- [ ] Protect `main` with a branch rule that scheduled tasks can't bypass. *(run)*
+- [ ] Protect `main` with a branch rule that scheduled tasks, `/ship` watches and PR Steward can't bypass. *(run)*
 - [ ] Check `/usage` when a task costs more than it should. *(default)*
 - [ ] Measure cycle time, review rework and escaped defects, not lines of code. *(book)*
 - [ ] Each quarter, try removing one rule or hook, and re-read "What you can stop doing". *(stop)*

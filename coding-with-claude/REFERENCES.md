@@ -132,7 +132,7 @@ The official docs behind the Acme Expenses reference architecture and code.
 
 ## Published since this edition
 
-**Added December 19, 2026.** These pages appeared or changed after the book was checked on November 3, 2026. The book doesn't cover them yet; they are the starting points for its next revision.
+**Added December 19, 2026.** These pages appeared or changed after the book was checked on November 3, 2026. The December 2026 revision of the manuscript draws on them; the Relevant to column shows where.
 
 | Reference | What it covers | Relevant to |
 | --- | --- | --- |
