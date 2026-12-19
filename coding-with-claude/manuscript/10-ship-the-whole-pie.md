@@ -10,7 +10,7 @@ When they came back, the app ran. Its waiting list used an approach neither woul
 
 ## When to use this playbook
 
-Claude keeps going without you when it has a check that comes back pass or fail. For a whole application, you need an oracle that can say "this is right" for every part. In a migration, the old app is the oracle (Chapter 9); for a new app, the designs are.
+Claude keeps going without you when it has a check that comes back pass or fail. For a whole application, you need a reference: something outside Claude that shows what "right" looks like for every part. In a migration, the old app is the reference (Chapter 9); for a new app, the designs are.
 
 Anthropic's write-up on [building a C compiler with parallel Claudes](https://www.anthropic.com/research/building-c-compiler) adds that the verifier must be nearly perfect, or Claude solves the wrong problem.
 
@@ -78,7 +78,7 @@ Don't write any code. List every question you would have to guess
 the answer to before building this, the most expensive guess first.
 ```
 
-**In your repo:** write a six-part brief for one job that has an oracle, and run the open-questions prompt on it.
+**In your repo:** write a six-part brief for one job that has a reference to check against, and run the open-questions prompt on it.
 
 ## Set up the run so it can't wander and won't stop early
 
@@ -94,7 +94,7 @@ Manual mode stalls at the first approval. Auto mode skips routine prompts, and a
 
 Auto mode allows pushes by default, so keep a deny or ask rule on `git push`. If the classifier keeps stopping routine steps, describe your trusted setup to auto mode (Chapter 5).
 
-Consider the top tier for this run. A whole-app run is the kind of work the Fable models are built for: long, autonomous, and mostly spent investigating and verifying. Start it with `claude --model fable`. Hand it the brief's outcome, not a list of steps, and keep the verifier: Fable needs fewer reminders to check its work, but the oracle is what tells you it's right.
+Consider the top tier for this run. A whole-app run is the kind of work the Fable models are built for: long, autonomous, and mostly spent investigating and verifying. Start it with `claude --model fable`. Hand it the brief's outcome, not a list of steps, and keep the verifier: Fable needs fewer reminders to check its work, but the reference is what tells you it's right.
 
 ### Step 3. Watch the first minute
 
@@ -215,11 +215,11 @@ check that each validation item has a real test behind it. Report
 gaps that affect correctness. Skip style.
 ```
 
-**The oracle.** In another fresh session, have Claude screenshot each screen with the Playwright MCP server and list every difference from its design.
+**The reference.** In another fresh session, have Claude screenshot each screen with the Playwright MCP server and list every difference from its design.
 
 **You.** Check one total by hand. Then break the code on purpose and see if a test fails (Chapter 4): make the report sum `amount` instead of `amountBase`. If nothing goes red, the test is weaker than it looks.
 
-**In your repo:** grade your next long run in two fresh sessions: one against the brief, one against the oracle.
+**In your repo:** grade your next long run in two fresh sessions: one against the brief, one against the reference.
 
 ## Treat the result as a draft, and land it as slices
 
@@ -266,16 +266,16 @@ If the map shows a bad foundation, such as a Finance check only in the UI, don't
 
 ## Try it
 
-1. **On your own repo:** pick a job with an oracle. Write its brief from Appendix D, have a fresh session list the questions it leaves open, and fix the brief until the list is short.
+1. **On your own repo:** pick a job with a reference to check against, such as designs or an old app. Write its brief from Appendix D, have a fresh session list the questions it leaves open, and fix the brief until the list is short.
 2. **On Acme Expenses:** start the Finance dashboard run in a worktree with the short first turn, then set the `/goal`.
 3. **On Acme Expenses:** grade the result, ask for the diff map, and land the first slice as its own PR.
 
 ## Remember
 
-> **Go big only when an oracle can say "done," and land what comes back as slices you can review.**
+> **Go big only when a reference can say "done," and land what comes back as slices you can review.**
 >
 > - The brief carries what Claude can't guess: end state, validation, scope, guardrails, a cap, a sign-off.
-> - The builder never grades itself; a fresh reviewer, the oracle and you do.
+> - The builder never grades itself; a fresh reviewer, the reference and you do.
 > - The run is a draft: keep the good surprises, and rerun rather than patch a bad foundation.
 >
 > *From The Principles:* Define "good" before you build; Verify it or contain it.

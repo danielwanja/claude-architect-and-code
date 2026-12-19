@@ -246,7 +246,7 @@ Then cut over in steps, with both apps running:
 4. **Switch.** Move everyone. Keep the old app read-only for disputes.
 5. **Retire.** Archive `legacy/` after a reporting cycle nobody needed it.
 
-The old app is the oracle until the end. Only it can settle "but it used to do this."
+The old app is the reference until the end. Only it can settle "but it used to do this."
 
 **In your repo:** before your next cutover, have Claude write a reconcile for one table, and agree that any NO blocks the switch.
 

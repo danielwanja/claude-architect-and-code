@@ -104,8 +104,6 @@
 
 **OpenAPI** — A standard format for describing an HTTP API; Chapter 8's contract.
 
-**Oracle** — Something outside Claude that says whether the work is right, such as the old app.
-
 ## P
 
 **Parity suite** — Cases run against the old and new app that must agree.
@@ -127,6 +125,8 @@
 **Prompt injection** — Text Claude reads as data that tries to act as instructions.
 
 ## R
+
+**Reference** — Something outside Claude that shows what "right" looks like, such as the old app or the designs. A long run is graded against it.
 
 **`REVIEW.md`** — Review-only rules at the repo root, read by the managed Code Review service and by `/code-review` from the default branch, never from the change under review.
 
