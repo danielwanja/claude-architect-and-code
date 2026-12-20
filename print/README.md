@@ -13,10 +13,12 @@ reportlab, and `pdfinfo` (poppler-utils).
 
 ## What differs from the published PDF
 
+- Pages are 8.75 x 11.25 in: US Letter plus the 0.125 in bleed Lulu wants on every side.
+  Margins below are measured from the trim.
 - Two-sided layout with a gutter (inside margin 1 in / 1.1 in, outside 0.8 in / 0.9 in).
   Lulu asks for at least 0.625 in inside for 61-150 pages.
 - Parts and chapters open on right-hand pages; blank left pages carry no header.
-- A typeset title page replaces the full-bleed cover image, so the interior needs no bleed.
+- A typeset title page replaces the full-bleed cover image.
 - Links print in body colour; a link's URL is written out as a footnote, or in place
   when the link text already is the URL.
 - Padded to an even page count.
