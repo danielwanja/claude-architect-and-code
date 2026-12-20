@@ -1,0 +1,21 @@
+% Print-edition overrides, loaded after the book's own header.tex.
+% Links print in body colours; URLs are written out by print-links.lua.
+\AtBeginDocument{\hypersetup{colorlinks=false,pdfborder={0 0 0}}}
+\urlstyle{same}
+\makeatletter
+\renewcommand{\@makefntext}[1]{\noindent\hbox to 1.2em{\hss\@makefnmark\ }\footnotesize\sffamily #1}
+\makeatother
+\setlength{\footnotesep}{9pt}
+% No widowed footnote marks swallowing whole pages
+\interfootnotelinepenalty=10000
+% Blank pages before right-hand openings carry no header or page number
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else\hbox{}\thispagestyle{empty}\newpage\fi\fi}
+\makeatother
+% Tighter contents so it doesn't spill a single line onto a new page
+\pretocmd{\tableofcontents}{\begingroup\setlength{\parskip}{0pt}}{}{}
+\apptocmd{\tableofcontents}{\endgroup}{}{}
+\makeatletter
+\patchcmd{\l@chapter}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.6em \@plus\p@}}{}{}
+\patchcmd{\l@part}{\addvspace{2.25em \@plus\p@}}{\addvspace{1.4em \@plus\p@}}{}{}
+\makeatother
