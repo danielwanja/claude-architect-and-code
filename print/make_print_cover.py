@@ -27,7 +27,7 @@ BOOKS = {
               "Example code: github.com/danielwanja/acme-expenses"),
     "architecting-with-claude": dict(
         series="ARCHITECTING WITH CLAUDE", title=["The", "Principles"],
-        sub=["A Short Guide to Designing", "AI Systems That Work"], date="October 2026",
+        sub=["A Short Guide to Designing", "AI Systems That Work"], date="December 2026",  # v1.3 (published cover still says October)
         accent_tile=lambda r, c: (r, c) == (0, 0),
         extra="Companion to Coding with Claude: A Developer’s Playbook."),
 }
